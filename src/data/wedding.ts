@@ -12,8 +12,8 @@ export const wedding: Wedding = {
   families: [
     {
       side: { vi: 'Nhà trai', en: "Groom's family" },
-      father: { vi: 'Ông [Tên Bố]', en: 'Mr [Tên Bố]' },
-      mother: { vi: 'Bà Đỗ Thị Trâm', en: 'Mrs Đỗ Thị Trâm' },
+      father: { vi: 'Ông Nguyễn Tài Tiến', en: 'Mr Nguyễn Tài Tiến' },
+      mother: { vi: 'Bà Đỗ Thị Bích Trâm', en: 'Mrs Đỗ Thị Bích Trâm' },
       address: { vi: 'Ngọc Hà, Hà Nội', en: 'Ngọc Hà, Hanoi' },
     },
     {
