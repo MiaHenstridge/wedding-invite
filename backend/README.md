@@ -1,10 +1,35 @@
-# RSVP and guestbook storage
+# RSVP storage
 
-GitHub Pages only serves static files, so RSVPs and wishes must be stored elsewhere.
+GitHub Pages only serves static files, so replies go to a Google Sheet through a small
+Apps Script web app (`Code.gs`). It is not part of the site build.
 
-Suggested: a Google Sheet with an Apps Script web app in front of it. It is free,
-and both families can read the responses in the Sheet.
+## Set up
 
-- Put the script source here as `Code.gs`. It is not part of the site build.
-- The web app URL is visible to every visitor. The script must validate input
-  and must only ever return approved wishes, never RSVP data.
+1. Create a Google Sheet at https://sheets.new and name it, for example "RSVP đám cưới".
+2. In the sheet: **Extensions > Apps Script**. Delete the sample code, paste all of `Code.gs`, and save.
+3. **Deploy > New deployment**. Click the gear next to "Select type" and choose **Web app**.
+   - Execute as: **Me**
+   - Who has access: **Anyone**
+4. Click **Deploy** and approve the access request. Google may warn that the app is not verified,
+   because you wrote it yourself: choose **Advanced > Go to (project name)**.
+5. Copy the **Web app URL** (it ends in `/exec`). Opening it should show "RSVP is running."
+6. Paste it into `rsvp.endpoint` in `src/data/wedding.ts`.
+7. Run `npm run dev`, send a test reply, and check that it appears in the sheet's "RSVP" tab.
+   Delete the test row, then commit and push.
+
+"Anyone" lets guests reply without a Google account. It does not share the sheet.
+
+## The sheet
+
+- Every reply is kept. When a guest replies again, the earlier row becomes "Đã thay đổi" and only the "Mới nhất" row counts.
+- Personal links: one reply counts per link, so give every guest a different name in `?to=`
+  ("Anh Minh (Hà Nội)", not two links with "Anh Minh").
+- Two people with the same name in one group look like one person replying twice. Both rows are kept:
+  change the status back to "Mới nhất" by hand.
+- K1 is the total number of people attending.
+- Do not rename the tab or move its columns.
+
+## Changing the script later
+
+Paste the new code, then **Deploy > Manage deployments > Edit (pencil) > Version: New version > Deploy**.
+This keeps the same URL. "New deployment" would create a different one.

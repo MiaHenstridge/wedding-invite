@@ -2,7 +2,7 @@
 // Plain text without vi/en shows the same in both.
 // This file is published: do not put guest lists or private notes in it.
 
-// Comment out families, schedule, loveStory, dressCode, gifts or thankYou to hide that section.
+// Comment out families, schedule, loveStory, dressCode, gifts, rsvp or thankYou to hide that section.
 import type { Wedding } from './types';
 
 export const wedding: Wedding = {
@@ -66,6 +66,10 @@ export const wedding: Wedding = {
   //   { side: 'Nhà gái', bank: 'Ngân hàng', accountName: 'TEN CHU TAI KHOAN', accountNumber: '0000000000' },
   // ],
 
+  // Google Sheet script that receives replies: see backend/README.md.
+  // While this is empty, the form only shows in `npm run dev`.
+  rsvp: { endpoint: 'https://script.google.com/macros/s/AKfycbwM_LqpGwhA29EbqgbqbxuHe47zrG93lh_ZBRILNjw-KUDWw_Mx41ae4TiTlt7cgUDFGA/exec' },
+
   thankYou: { vi: 'Sự hiện diện của quý khách là niềm vinh hạnh của gia đình chúng tôi!', en: 'Your presence is a great honour to our family!' },
 };
 
@@ -99,5 +103,18 @@ export const labels = {
   nextPhoto: { vi: 'Ảnh sau', en: 'Next photo' },
   giftsTitle: { vi: 'Hộp mừng cưới', en: 'Wedding gifts' },
   giftsOpen: { vi: 'Nhấn để mở', en: 'Tap to open' },
+  rsvpButton: { vi: 'Xác nhận tham dự', en: 'RSVP' }, // opens the form
+  rsvpClose: { vi: 'Đóng', en: 'Close' }, // read aloud by screen readers
+  rsvpTitle: { vi: 'Xác nhận\ntham dự', en: 'RSVP' },
+  rsvpName: { vi: 'Họ và tên', en: 'Your name' },
+  rsvpAttending: { vi: 'Quý khách sẽ đến tham dự chứ?', en: 'Will you attend?' },
+  rsvpYes: { vi: 'Sẽ tham dự', en: 'Yes, I will' },
+  rsvpNo: { vi: 'Không thể tham dự', en: 'Sorry, I cannot' },
+  rsvpPeople: { vi: 'Số người tham dự (gồm cả quý khách)', en: 'Number of people (including you)' },
+  rsvpSend: { vi: 'Gửi xác nhận', en: 'Send reply' },
+  rsvpSending: { vi: 'Đang gửi…', en: 'Sending…' },
+  rsvpDone: { vi: 'Cảm ơn quý khách đã phản hồi!', en: 'Thank you for your reply!' },
+  rsvpChange: { vi: 'Thay đổi câu trả lời', en: 'Change my reply' },
+  rsvpError: { vi: 'Chưa gửi được. Quý khách vui lòng thử lại.', en: 'Your reply was not sent. Please try again.' },
   thankYouTitle: 'Thank you',
 };

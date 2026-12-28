@@ -36,6 +36,8 @@ npm run dev
 3. Run the workflow again from the Actions tab if the first run failed before step 2.
 
 Personal links: add `?to=Anh%20Minh` to the site address, or `en/?to=Minh` for the English version.
+Group links: `?to=Nhóm%20bạn%20cấp%203&group=1`. Each person then types their own name in the RSVP form.
+RSVP setup: see `backend/README.md`.
 
 ## Still to build
 

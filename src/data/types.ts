@@ -20,5 +20,6 @@ export interface Wedding {
   loveStory?: { date: Text; title: Text; text: Text }[];
   dressCode?: string[];
   gifts?: { side: Text; bank: Text; accountName: string; accountNumber: string }[];
+  rsvp?: { endpoint: string };
   thankYou?: Text;
 }

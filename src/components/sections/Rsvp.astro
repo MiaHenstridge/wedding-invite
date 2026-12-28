@@ -1,4 +1,83 @@
 ---
-// TODO: name, attending yes/no, number of guests, which event.
-// Needs a backend: see backend/README.md.
+// A button (shown under the calendar) that opens the reply form in a pop-up.
+// Replies go to a Google Sheet: see backend/README.md.
+import { getContent } from '../../i18n';
+const { wedding, t, lang } = getContent(Astro.currentLocale);
+const endpoint = wedding.rsvp?.endpoint ?? '';
+const maxPeople = 4; // including the guest; also set MAX_PEOPLE in backend/Code.gs
+// Until the sheet is connected, the form only shows in `npm run dev`.
+const show = wedding.rsvp && (endpoint || import.meta.env.DEV);
 ---
+{show && (
+  <button type="button" class="open" data-rsvp-open aria-haspopup="dialog">{t.rsvpButton}</button>
+  <dialog id="rsvp" aria-labelledby="rsvp-title">
+    <button type="button" class="close" aria-label={t.rsvpClose}>×</button>
+    <h2 class="display" id="rsvp-title">{t.rsvpTitle}</h2>
+    {!endpoint && <p class="notice">Preview only: guests will not see this form until rsvp.endpoint is set in wedding.ts.</p>}
+    <form data-endpoint={endpoint} data-lang={lang}>
+      <label>{t.rsvpName}<input name="name" required maxlength="80" autocomplete="name" /></label>
+      <fieldset>
+        <legend>{t.rsvpAttending}</legend>
+        <label><input type="radio" name="attending" value="yes" required /><span>{t.rsvpYes}</span></label>
+        <label><input type="radio" name="attending" value="no" /><span>{t.rsvpNo}</span></label>
+      </fieldset>
+      <label data-people>{t.rsvpPeople}
+        <select name="people">{Array.from({ length: maxPeople }, (_, i) => <option>{i + 1}</option>)}</select>
+      </label>
+      <input class="trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      <button data-sending={t.rsvpSending}>{t.rsvpSend}</button>
+      <p class="error" role="alert" data-error={t.rsvpError}></p>
+    </form>
+    <div class="done" tabindex="-1" hidden>
+      <p>{t.rsvpDone}</p>
+      <button type="button">{t.rsvpChange}</button>
+    </div>
+  </dialog>
+)}
+
+<style>
+  .open { display: block; margin: calc(var(--space) * 1.5) auto 0; font-size: 1.125rem; }
+  dialog {
+    width: min(100% - 2rem, 26rem); max-height: calc(100dvh - 2rem); padding: var(--space);
+    border: 0; border-radius: 1rem; overflow-y: auto; overscroll-behavior: contain;
+    background: var(--color-surface); color: var(--color-accent); text-align: center;
+  }
+  dialog::backdrop { background: rgb(47 33 64 / 0.6); }
+  :global(html:has(#rsvp[open])) { overflow: hidden; } /* the page behind stays still */
+  .display { font-size: 2.25rem; }
+  form { display: grid; gap: 1.25rem; max-width: 22rem; margin-inline: auto; text-align: left; }
+  [hidden] { display: none !important; }
+  input, select {
+    display: block; width: 100%; margin-top: 0.35rem; padding: 0.6rem 0.75rem;
+    border: 1px solid var(--color-accent); border-radius: 0.5rem;
+    background: #fff; color: var(--color-text); font: inherit; /* 16px or more, or iPhones zoom in */
+  }
+  input[readonly] { padding-inline: 0; border-color: transparent; background: none; font-weight: 700; outline: none; } /* fixed name on personal links */
+  fieldset { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin: 0; padding: 0; border: 0; }
+  legend { padding: 0; margin-bottom: 0.35rem; }
+  fieldset label { position: relative; display: grid; }
+  fieldset input { position: absolute; inset: 0; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  fieldset span { display: grid; place-items: center; min-height: 2.75rem; padding: 0.4rem; border: 1px solid; border-radius: 0.5rem; text-align: center; line-height: 1.3; }
+  fieldset input:checked + span { background: var(--color-accent); color: var(--color-surface); }
+  :is(input, select, button):focus-visible, fieldset input:focus-visible + span { outline: 3px solid var(--color-flower); outline-offset: 2px; }
+  button {
+    min-height: 2.75rem; padding: 0.6rem 1.5rem; border: 1px solid var(--color-accent); border-radius: 2rem;
+    background: var(--color-accent); color: var(--color-surface); font: inherit; font-weight: 700; cursor: pointer;
+  }
+  button:disabled { opacity: 0.6; cursor: default; }
+  .close {
+    position: absolute; top: 0.5rem; right: 0.5rem; width: 2.75rem; padding: 0;
+    border: 0; background: none; color: inherit; font-size: 1.75rem; font-weight: 400; line-height: 1;
+  }
+  .done { outline: none; }
+  .done p { font-size: 1.25rem; text-wrap: balance; }
+  .done button { background: none; color: inherit; }
+  .error { margin: 0; text-align: center; color: #a3262a; }
+  .error:empty { display: none; }
+  .notice { font-size: 0.875rem; }
+  .trap { position: absolute; left: -999rem; width: 1px; }
+</style>
+
+<script>
+  import '../../scripts/rsvp';
+</script>
