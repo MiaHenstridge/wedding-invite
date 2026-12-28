@@ -1,14 +1,13 @@
 ---
-import { wedding, formatDate, formatTime } from '../../data/wedding';
+import { getContent, dateParts } from '../../i18n';
+const { wedding, t, lang } = getContent(Astro.currentLocale);
 
 const events = wedding.events.map((e) => {
-  const [weekday, date] = formatDate(e.start).split(', ');
-  const [day, month, year] = date.split('/');
-  const [hour, minute] = formatTime(e.start).split(':');
+  const d = dateParts(e.start, lang);
   return {
-    ...e, weekday, day, month, year: year.slice(-2),
-    time: `${Number(hour)} giờ${minute === '00' ? '' : ` ${minute}`}`,
-    lunar: e.lunarDate && `Tức ${e.lunarDate[0].toLowerCase()}${e.lunarDate.slice(1)}`,
+    ...e, ...d,
+    middle: lang === 'en' ? d.monthName.slice(0, 3) : d.month,
+    lunar: lang === 'vi' && e.lunarDate ? `Tức ${e.lunarDate[0].toLowerCase()}${e.lunarDate.slice(1)}` : e.lunarDate,
     query: encodeURIComponent(e.mapQuery),
   };
 });
@@ -19,16 +18,16 @@ const events = wedding.events.map((e) => {
       <h2 class="caps">{e.title}</h2>
       <div class="when">
         <span class="caps side">{e.time}</span>
-        <span class="date">{e.day}<br />{e.month}<br />{e.year}</span>
+        <span class="date">{e.day}<br />{e.middle}<br />{e.year.slice(-2)}</span>
         <span class="caps side">{e.weekday}</span>
       </div>
       {e.lunar && <p>({e.lunar})</p>}
-      <p class="place">Địa điểm</p>
+      <p class="place">{t.venue}</p>
       <p class="caps"><strong>{e.venue}</strong></p>
-      <p>Địa chỉ: {e.address}</p>
+      <p>{t.address}: {e.address}</p>
       <a class="caps directions" href={`https://www.google.com/maps/dir/?api=1&destination=${e.query}`} target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" width="22" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z" /></svg>
-        Chỉ đường
+        {t.directions}
       </a>
     </article>
   ))}

@@ -1,8 +1,11 @@
-export interface Person { shortName: string; fullName: string; rank: string; bio: string }
-export interface Family { side: string; father: string; mother: string; address: string }
+// Text in both languages, or plain text that is the same in both.
+export type Text = string | { vi: string; en: string };
+
+export interface Person { shortName: string; fullName: string; rank: Text; bio: Text }
+export interface Family { side: Text; father: Text; mother: Text; address: Text }
 export interface WeddingEvent {
-  title: string; start: string; lunarDate: string;
-  venue: string; address: string; mapQuery: string;
+  title: Text; start: string; lunarDate: Text;
+  venue: Text; address: Text; mapQuery: string;
 }
 
 export interface Wedding {
@@ -13,9 +16,9 @@ export interface Wedding {
 
   // Optional: leave out (or comment out) any of these and its section disappears.
   families?: Family[];
-  schedule?: { time: string; label: string }[];
-  loveStory?: { date: string; title: string; text: string }[];
+  schedule?: { time: string; label: Text }[];
+  loveStory?: { date: Text; title: Text; text: Text }[];
   dressCode?: string[];
-  gifts?: { side: string; bank: string; accountName: string; accountNumber: string }[];
-  thankYou?: string;
+  gifts?: { side: Text; bank: Text; accountName: string; accountNumber: string }[];
+  thankYou?: Text;
 }

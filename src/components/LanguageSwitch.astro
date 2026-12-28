@@ -1,0 +1,26 @@
+---
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { getContent } from '../i18n';
+const { lang } = getContent(Astro.currentLocale);
+const options = [
+  { code: 'vi', short: 'VI', name: 'Tiếng Việt' },
+  { code: 'en', short: 'EN', name: 'English' },
+];
+---
+<nav aria-label="Ngôn ngữ / Language">
+  {options.map((o) => (
+    <a href={getRelativeLocaleUrl(o.code)} lang={o.code} hreflang={o.code} aria-label={o.name} aria-current={o.code === lang ? 'page' : undefined} data-lang-link>{o.short}</a>
+  ))}
+</nav>
+
+<style>
+  nav { position: absolute; z-index: 1; top: 0.75rem; right: 0.75rem; display: flex; border-radius: 2rem; background: rgb(0 0 0 / 0.45); }
+  a { min-width: 2.75rem; line-height: 2.75rem; text-align: center; color: #fff; text-decoration: none; }
+  a + a::before { content: ''; float: left; height: 1rem; margin-top: 0.875rem; border-left: 1px solid; }
+  [aria-current] { font-weight: 700; text-decoration: underline; text-underline-offset: 0.25em; }
+</style>
+
+<script>
+  // Keep the guest's name (?to=...) when switching language.
+  document.querySelectorAll<HTMLAnchorElement>('[data-lang-link]').forEach((a) => { a.search = location.search; });
+</script>

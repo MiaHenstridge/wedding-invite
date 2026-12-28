@@ -1,13 +1,14 @@
 ---
-import { wedding } from '../../data/wedding';
 import Monogram from '../Monogram.astro';
 import CornerFlower from '../CornerFlower.astro';
 import flower from '../../assets/decor/flowers/flower-design-1.svg';
+import { getContent } from '../../i18n';
+const { wedding, t } = getContent(Astro.currentLocale);
 ---
 <section id="invitation">
   <CornerFlower design={flower} side="right" />
   <Monogram />
-  <p class="announce">TRÂN TRỌNG BÁO TIN<br />LỄ THÀNH HÔN CỦA CON CHÚNG TÔI</p>
+  <p class="announce">{t.announcement}</p>
   <div class="rule"></div>
   <h2 class="couple-name">{wedding.groom.fullName}</h2>
   <p class="rank">{wedding.groom.rank}</p>
@@ -17,7 +18,7 @@ import flower from '../../assets/decor/flowers/flower-design-1.svg';
   <div class="guest">
     <CornerFlower design={flower} side="left" />
     <div class="rule"></div>
-    <p class="lead caps">Kính mời<br /><strong data-guest-name>Quý khách</strong><br />đến tham dự</p>
+    <p class="lead caps">{t.invite}<br /><strong data-guest-name>{t.guest}</strong><br />{t.attend}</p>
   </div>
 </section>
 
@@ -27,7 +28,7 @@ import flower from '../../assets/decor/flowers/flower-design-1.svg';
   h2, .rank, .and, .lead, .announce { margin: 0; }
   .announce, .lead { font-size: clamp(0.85rem, 4.2vw, 1.0625rem); } /* both invite lines share one style */
   .lead { margin-inline: calc(var(--flower-size) * 0.4 - var(--space)); overflow-wrap: anywhere; text-wrap: balance; } /* long guest names wrap beside the flower */
-  .announce { white-space: nowrap; } /* two lines on any phone */
+  .announce { white-space: pre; } /* two lines on any phone */
   .and { line-height: 1.3; }
 </style>
 

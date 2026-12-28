@@ -1,12 +1,15 @@
 ---
 import '../styles/global.css';
-import { wedding, mainEvent, formatDate } from '../data/wedding';
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { getContent, dateParts } from '../i18n';
+
+const { wedding, t, lang, mainEvent } = getContent(Astro.currentLocale);
 
 const title = `${wedding.groom.shortName} & ${wedding.bride.shortName}`;
-const description = `Trân trọng kính mời – ${formatDate(mainEvent.start)}`;
+const description = `${t.linkPreview} – ${dateParts(mainEvent.start, lang).full}`;
 ---
 <!doctype html>
-<html lang="vi">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -17,7 +20,7 @@ const description = `Trân trọng kính mời – ${formatDate(mainEvent.start)
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content={new URL(import.meta.env.BASE_URL, Astro.site)} />
+    <meta property="og:url" content={new URL(getRelativeLocaleUrl(lang), Astro.site)} />
   </head>
   <body><slot /></body>
 </html>

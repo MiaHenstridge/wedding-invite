@@ -1,9 +1,10 @@
 ---
-import { wedding } from '../../data/wedding';
+import { getContent } from '../../i18n';
+const { wedding, t } = getContent(Astro.currentLocale);
 ---
 {!!wedding.schedule?.length && (
   <section id="schedule" class="dark">
-    <h2 class="display">Lịch trình<br />ngày cưới</h2>
+    <h2 class="display">{t.scheduleTitle}</h2>
     <ol>
       {wedding.schedule.map((s) => (
         <li><b>{s.time}</b><span class="dot"></span><span class="label">{s.label}</span></li>

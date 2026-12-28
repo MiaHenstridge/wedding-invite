@@ -1,5 +1,6 @@
 ---
-import { wedding } from '../../data/wedding';
+import { getContent } from '../../i18n';
+const { wedding } = getContent(Astro.currentLocale);
 ---
 {!!wedding.families?.length && (
   <section id="families">

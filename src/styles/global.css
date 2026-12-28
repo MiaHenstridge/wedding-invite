@@ -24,6 +24,7 @@ h1, h2, h3 { font-family: var(--font-heading); color: var(--color-accent); line-
   font-weight: 400;
   line-height: 1.15;
   margin-block: 0 var(--space);
+  white-space: pre-line; /* \n in a title starts a new line */
 }
 .rule { width: 2px; height: 3rem; margin: var(--space) auto; background: currentColor; } /* short vertical line */
 .caps { text-transform: uppercase; }

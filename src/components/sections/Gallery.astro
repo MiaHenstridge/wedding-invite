@@ -1,6 +1,8 @@
 ---
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
+import { getContent } from '../../i18n';
+const { t } = getContent(Astro.currentLocale);
 
 // Drop photos into src/assets/photos/gallery/ and they appear here, sorted by filename.
 const files = import.meta.glob<{ default: ImageMetadata }>(
@@ -12,17 +14,17 @@ const photos = Object.keys(files).sort().map((path) => files[path].default);
 ---
 {photos.length > 0 && (
   <section id="gallery">
-    <h2 class="display">Album ảnh</h2>
-    <div class="track" tabindex="0" role="group" aria-label="Album ảnh">
+    <h2 class="display">{t.galleryTitle}</h2>
+    <div class="track" tabindex="0" role="group" aria-label={t.galleryTitle}>
       {photos.map((p, i) => (
-        <Image src={p} alt={`Ảnh cưới ${i + 1}`} widths={[480, 720, 1080]} sizes="(max-width: 480px) 78vw, 375px" />
+        <Image src={p} alt={`${t.photo} ${i + 1}`} widths={[480, 720, 1080]} sizes="(max-width: 480px) 78vw, 375px" />
       ))}
     </div>
     {photos.length > 1 && (
       <div class="controls">
-        <button type="button" data-step="-1" aria-label="Ảnh trước">‹</button>
+        <button type="button" data-step="-1" aria-label={t.previousPhoto}>‹</button>
         <span class="counter">1 / {photos.length}</span>
-        <button type="button" data-step="1" aria-label="Ảnh sau">›</button>
+        <button type="button" data-step="1" aria-label={t.nextPhoto}>›</button>
       </div>
     )}
   </section>

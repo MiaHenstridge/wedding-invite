@@ -5,7 +5,7 @@ document.querySelectorAll<HTMLElement>('[data-countdown]').forEach((el) => {
   const tick = () => {
     const s = Math.floor((target - Date.now()) / 1000);
     if (s <= 0) {
-      el.textContent = 'Ngày vui đã đến!';
+      el.textContent = el.dataset.done!;
       clearInterval(timer);
       return;
     }

@@ -1,12 +1,13 @@
 ---
-import { wedding } from '../../data/wedding';
+import { getContent } from '../../i18n';
+const { wedding, t } = getContent(Astro.currentLocale);
 // TODO: bank QR images, copy-account-number button
 ---
 {!!wedding.gifts?.length && (
   <section id="gift-box">
-    <h2>Hộp mừng cưới</h2>
+    <h2>{t.giftsTitle}</h2>
     <details>
-      <summary>Nhấn để mở</summary>
+      <summary>{t.giftsOpen}</summary>
       <div class="columns">
         {wedding.gifts.map((g) => (
           <div>

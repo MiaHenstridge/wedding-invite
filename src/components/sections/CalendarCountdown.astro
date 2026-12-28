@@ -1,5 +1,6 @@
 ---
-import { mainEvent } from '../../data/wedding';
+import { getContent, dateParts } from '../../i18n';
+const { t, lang, mainEvent } = getContent(Astro.currentLocale);
 
 // The first 10 characters are the local (Vietnam) date.
 const [year, month, day] = mainEvent.start.slice(0, 10).split('-').map(Number);
@@ -10,9 +11,9 @@ const cells = [...Array(blanks).fill(null), ...Array.from({ length: daysInMonth 
 ---
 <section id="calendar">
   <div class="rule"></div>
-  <h2><span class="year">{year}</span><span class="month">Tháng {month}</span></h2>
+  <h2><span class="year">{year}</span><span class="month">{dateParts(mainEvent.start, lang).monthName}</span></h2>
   <div class="grid">
-    {['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'].map((d) => <span>{d}</span>)}
+    {t.weekdays.map((d) => <span>{d}</span>)}
     {cells.map((d) => d === day ? (
       <strong class="wedding">
         <svg viewBox="0 0 48 44" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M24 41C10 31 3 23 3 14A10.5 10.5 0 0 1 24 10 10.5 10.5 0 0 1 45 14C45 23 38 31 24 41Z" /></svg>
@@ -20,9 +21,9 @@ const cells = [...Array(blanks).fill(null), ...Array.from({ length: daysInMonth 
       </strong>
     ) : <span>{d}</span>)}
   </div>
-  <p class="lead">Cùng đếm ngược đến ngày chung đôi</p>
-  <div class="countdown" data-countdown={mainEvent.start}>
-    {['ngày', 'giờ', 'phút', 'giây'].map((unit) => <span><b data-value>0</b><small>{unit}</small></span>)}
+  <p class="lead">{t.countdown}</p>
+  <div class="countdown" data-countdown={mainEvent.start} data-done={t.countdownDone}>
+    {t.countdownUnits.map((unit) => <span><b data-value>0</b><small>{unit}</small></span>)}
   </div>
 </section>
 

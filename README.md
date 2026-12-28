@@ -7,9 +7,11 @@ Static site built with [Astro](https://astro.build), hosted on GitHub Pages.
 backend/                       RSVP / guestbook storage (not part of the site)
 public/audio/                  Background music, served as is
 src/
-  data/wedding.ts              ALL text: names, dates, venues, bank details
+  data/wedding.ts              ALL text, in Vietnamese and English
+  i18n.ts                      Picks the language, formats dates
   styles/theme.css             Colours and fonts
-  pages/index.astro            Section order
+  pages/index.astro            Section order (both languages)
+  pages/en/index.astro         English address, /en/
   components/sections/         One file per section
   components/Monogram.astro     Initials in an oval (from your names)
   components/overlays/         Envelope opening, music button
@@ -33,7 +35,7 @@ npm run dev
 2. In the repository: Settings > Pages > Source: **GitHub Actions**.
 3. Run the workflow again from the Actions tab if the first run failed before step 2.
 
-Personal links: add `?to=Anh%20Minh` to the site address.
+Personal links: add `?to=Anh%20Minh` to the site address, or `en/?to=Minh` for the English version.
 
 ## Still to build
 

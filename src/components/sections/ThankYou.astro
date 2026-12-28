@@ -1,9 +1,10 @@
 ---
-import { wedding } from '../../data/wedding';
+import { getContent } from '../../i18n';
+const { wedding, t } = getContent(Astro.currentLocale);
 ---
 {!!wedding.thankYou?.length && (
   <section id="thank-you" class="dark">
-    <h2 class="display">Thank you</h2>
+    <h2 class="display">{t.thankYouTitle}</h2>
     <p>{wedding.thankYou}</p>
   </section>
 )}
