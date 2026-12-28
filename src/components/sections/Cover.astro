@@ -15,7 +15,7 @@ const photo = first ? files[first].default : undefined;
 ---
 <section id="cover" class:list={{ 'has-photo': photo }}>
   {photo && (
-    <Image src={photo} alt={t.photo} widths={[480, 960, 1440]} sizes="(max-width: 480px) 100vw, 480px" loading="eager" fetchpriority="high" />
+    <Image src={photo} alt={t.photo} widths={[480, 960, 1440]} sizes="(max-width: 528px) 100vw, 528px" loading="eager" fetchpriority="high" />
   )}
   <div class="text">
     <p class="display">{t.coverTitle}</p>

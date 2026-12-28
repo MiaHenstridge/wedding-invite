@@ -17,7 +17,7 @@ const photos = Object.keys(files).sort().map((path) => files[path].default);
     <h2 class="display">{t.galleryTitle}</h2>
     <div class="track" tabindex="0" role="group" aria-label={t.galleryTitle}>
       {photos.map((p, i) => (
-        <Image src={p} alt={`${t.photo} ${i + 1}`} widths={[480, 720, 1080]} sizes="(max-width: 480px) 78vw, 375px" />
+        <Image src={p} alt={`${t.photo} ${i + 1}`} widths={[480, 720, 1080]} sizes="(max-width: 528px) 78vw, 412px" />
       ))}
     </div>
     {photos.length > 1 && (

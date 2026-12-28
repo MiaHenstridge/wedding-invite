@@ -10,7 +10,7 @@
   --font-body: 'UTM Bembo', Georgia, 'Times New Roman', serif;
   --font-heading: 'UTM Bembo', Georgia, 'Times New Roman', serif;
   --font-script: 'UTM Yves KT', cursive; /* the couple's names */
-  --page-width: 480px;
+  --page-width: 528px;
   --space: 1.5rem;
   --flower-size: min(17rem, 72vw); /* length of the corner flowers */
 }

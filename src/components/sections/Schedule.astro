@@ -1,9 +1,12 @@
 ---
+import CornerFlower from '../CornerFlower.astro';
+import flower from '../../assets/decor/flowers/flower-design-1.svg';
 import { getContent } from '../../i18n';
 const { wedding, t } = getContent(Astro.currentLocale);
 ---
 {!!wedding.schedule?.length && (
   <section id="schedule" class="dark">
+    <CornerFlower design={flower} side="left" />
     <h2 class="display">{t.scheduleTitle}</h2>
     <ol>
       {wedding.schedule.map((s) => (
@@ -14,15 +17,21 @@ const { wedding, t } = getContent(Astro.currentLocale);
 )}
 
 <style>
+  #schedule {
+    --flower-size: min(17rem, 50vw); /* smaller on phones, to stay beside the title */
+    --flower-top: 4rem;
+    --color-flower: color-mix(in srgb, var(--color-bg) 55%, var(--color-accent)); /* softer, so it stays behind the text */
+    position: relative; isolation: isolate;
+  }
   /* Equal row heights keep the dots evenly spaced, however long a label is. */
   ol { list-style: none; margin: 0; padding: 0; display: grid; grid-auto-rows: minmax(5.5rem, 1fr); }
-  li { position: relative; display: grid; grid-template-columns: 1fr 0.75rem 1fr; gap: 1.25rem; align-items: center; }
+  li { position: relative; display: grid; grid-template-columns: 2fr 0.75rem 3fr; gap: 1.25rem; align-items: center; }
   b { text-align: right; font-size: 2rem; font-weight: 400; line-height: 1; padding-bottom: 0.4rem; } /* padding centres the digits on the dot */
-  .label { text-align: left; line-height: 1.4; text-wrap: balance; }
+  .label { padding-right: 1.25rem; text-align: left; line-height: 1.4; text-wrap: balance; }
   .dot { height: 0.75rem; border-radius: 50%; background: currentColor; }
-  /* The line runs from each dot to the next one. */
+  /* The line runs from each dot to the next one, in the dot column. */
   li:not(:last-child)::after {
-    content: ''; position: absolute; top: 50%; left: 50%; width: 2px; height: 100%;
+    content: ''; grid-column: 2 / 3; position: absolute; top: 50%; left: 50%; width: 2px; height: 100%;
     background: currentColor; transform: translateX(-50%);
   }
 </style>
