@@ -2,15 +2,22 @@
 import CornerFlower from '../CornerFlower.astro';
 import flower from '../../assets/decor/flowers/flower-design-1.svg';
 import { getContent } from '../../i18n';
-const { wedding, t } = getContent(Astro.currentLocale);
+const { wedding, t, lang } = getContent(Astro.currentLocale);
+
+// Times are written as 14:00 in wedding.ts; the English version shows 2:00 PM.
+const rows = wedding.schedule?.map(({ time, label }) => {
+  const [hour, minute] = time.split(':');
+  const h = Number(hour);
+  return lang === 'en' ? { time: `${h % 12 || 12}:${minute}`, half: h < 12 ? 'AM' : 'PM', label } : { time, half: '', label };
+});
 ---
-{!!wedding.schedule?.length && (
+{!!rows?.length && (
   <section id="schedule" class="dark">
     <CornerFlower design={flower} side="left" />
     <h2 class="display">{t.scheduleTitle}</h2>
     <ol>
-      {wedding.schedule.map((s) => (
-        <li><b class="from-left">{s.time}</b><span class="dot"></span><span class="label from-right">{s.label}</span></li>
+      {rows.map((s) => (
+        <li><b class="from-left">{s.time}{s.half && <small>{s.half}</small>}</b><span class="dot"></span><span class="label from-right">{s.label}</span></li>
       ))}
     </ol>
   </section>
@@ -25,8 +32,9 @@ const { wedding, t } = getContent(Astro.currentLocale);
   }
   /* Equal row heights keep the dots evenly spaced, however long a label is. */
   ol { list-style: none; margin: 0; padding: 0; display: grid; grid-auto-rows: minmax(5.5rem, 1fr); }
-  li { position: relative; display: grid; grid-template-columns: 2fr 0.75rem 3fr; gap: 1.25rem; align-items: center; }
-  b { text-align: right; font-size: 2rem; font-weight: 400; line-height: 1; padding-bottom: 0.4rem; } /* padding centres the digits on the dot */
+  li { position: relative; display: grid; grid-template-columns: 2fr 0.75rem 3fr; gap: min(1.25rem, 4vw); align-items: center; }
+  b { text-align: right; white-space: nowrap; font-size: min(2rem, 8.5vw); font-weight: 400; line-height: 1; padding-bottom: 0.4rem; } /* padding centres the digits on the dot */
+  small { margin-left: 0.3rem; font-size: 0.5em; } /* AM / PM */
   .label { padding-right: 1.25rem; text-align: left; line-height: 1.4; text-wrap: balance; }
   .dot { height: 0.75rem; border-radius: 50%; background: currentColor; }
   /* The line runs from each dot to the next one, in the dot column. */
