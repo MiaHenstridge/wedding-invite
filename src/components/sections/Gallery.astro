@@ -31,18 +31,17 @@ const photos = Object.keys(files).sort().map((path) => files[path].default);
 <style>
   #gallery {
     --slide-width: 78%;   /* 100% shows one photo at a time, with no neighbours peeking in */
-    --slide-shape: 2 / 3; /* width / height */
     padding-inline: 0;
   }
   .track {
-    display: flex; gap: 0.75rem;
+    display: flex; align-items: center; gap: 0.75rem;
     padding-inline: calc((100% - var(--slide-width)) / 2);
     overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
   }
   .track::-webkit-scrollbar { display: none; }
   .track :global(img) {
-    flex: 0 0 100%; width: 100%; height: auto; aspect-ratio: var(--slide-shape);
-    object-fit: cover; scroll-snap-align: center; border-radius: 0.5rem;
+    flex: 0 0 100%; width: 100%; height: auto; /* whole photo, never cropped */
+    scroll-snap-align: center; border-radius: 0.5rem;
   }
   .controls { display: flex; justify-content: center; align-items: center; gap: 1rem; margin-top: 1rem; }
   button {
