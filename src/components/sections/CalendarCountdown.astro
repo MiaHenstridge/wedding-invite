@@ -3,14 +3,23 @@ import Rsvp from './Rsvp.astro';
 import CornerFlower from '../CornerFlower.astro';
 import flower from '../../assets/decor/flowers/flower-design-1.svg';
 import { getContent, dateParts } from '../../i18n';
-const { t, lang, mainEvent } = getContent(Astro.currentLocale);
+const { wedding, t, lang, mainEvent } = getContent(Astro.currentLocale);
 
 // The first 10 characters are the local (Vietnam) date.
 const [year, month, day] = mainEvent.start.slice(0, 10).split('-').map(Number);
 const daysInMonth = new Date(Date.UTC(year, month, 0)).getUTCDate();
 const blanks = (new Date(Date.UTC(year, month - 1, 1)).getUTCDay() + 6) % 7; // week starts Monday
 const cells = [...Array(blanks).fill(null), ...Array.from({ length: daysInMonth }, (_, i) => i + 1)];
-// TODO: "Thêm vào lịch" (.ics download)
+
+// Opens Google Calendar with the event filled in; the guest only has to save it.
+const utc = (iso: string) => new Date(iso).toISOString().replace(/[-:]|\.\d+/g, ''); // 20270312T040000Z
+const calendarLink = `https://calendar.google.com/calendar/render?${new URLSearchParams({
+  action: 'TEMPLATE',
+  text: `${mainEvent.title}: ${wedding.groom.shortName} & ${wedding.bride.shortName}`,
+  dates: `${utc(mainEvent.start)}/${utc(mainEvent.end)}`,
+  ctz: 'Asia/Ho_Chi_Minh',
+  location: `${mainEvent.venue}, ${mainEvent.address}`,
+})}`;
 ---
 <section id="calendar">
   <CornerFlower design={flower} side="right" />
@@ -25,6 +34,10 @@ const cells = [...Array(blanks).fill(null), ...Array.from({ length: daysInMonth 
       </strong>
     ) : <span>{d}</span>)}
   </div>
+  <a class="icon-link" href={calendarLink} target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" width="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16v14H4ZM4 10h16M8 3v4M16 3v4M12 12.5v5M9.5 15h5" /></svg>
+    {t.addToCalendar}
+  </a>
   <Rsvp />
   <p class="lead">{t.countdown}</p>
   <div class="countdown" data-countdown={mainEvent.start} data-done={t.countdownDone}>
@@ -40,6 +53,7 @@ const cells = [...Array(blanks).fill(null), ...Array.from({ length: daysInMonth 
   .grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.75rem 0.25rem; }
   .wedding { position: relative; }
   .wedding svg { position: absolute; left: 50%; top: 54%; width: 2.7rem; transform: translate(-50%, -50%); }
+  .icon-link { margin-top: var(--space); font-size: 1.125rem; }
   .lead { margin: calc(var(--space) * 1.5) 0 0.5rem; font-size: 1.125rem; }
   .countdown { display: flex; justify-content: center; font-size: 1.125rem; }
   .countdown span { width: 4.5rem; position: relative; }

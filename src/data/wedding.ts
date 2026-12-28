@@ -30,6 +30,7 @@ export const wedding: Wedding = {
     {
       title: { vi: 'Tiệc cưới', en: 'Our wedding ceremony' },
       start: '2027-03-12T11:00:00+07:00',
+      end: '2027-03-12T14:00:00+07:00', // used by the Google Calendar link
       lunarDate: { vi: 'Ngày mùng 5 tháng 2 năm Đinh Mùi', en: '' },
       venue: { vi: 'Khách sạn Sheraton Hà Nội, sảnh Sông Hồng', en: 'Sheraton Hanoi Hotel, Sông Hồng Ballroom' },
       address: { vi: 'K5 Nghi Tàm, 11 Xuân Diệu, phường Tây Hồ, Hà Nội', en: 'K5 Nghi Tàm, 11 Xuân Diệu, Tây Hồ Ward, Hanoi' },
@@ -38,6 +39,7 @@ export const wedding: Wedding = {
     // {
     //   title: 'Tiệc cưới',
     //   start: '2027-12-31T18:00:00+07:00',
+    //   end: '2027-12-31T21:00:00+07:00',
     //   lunarDate: '',
     //   venue: 'Tên nhà hàng',
     //   address: 'Số nhà, Đường, Phường, Thành phố',
@@ -91,10 +93,11 @@ export const labels = {
     vi: ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'],
     en: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
   },
+  addToCalendar: { vi: 'Thêm vào Google Calendar', en: 'Add to Google Calendar' },
   countdown: { vi: 'Cùng đếm ngược đến ngày chung đôi', en: 'Counting down to our big day' },
   countdownUnits: { vi: ['ngày', 'giờ', 'phút', 'giây'], en: ['days', 'hours', 'minutes', 'seconds'] },
   countdownDone: { vi: 'Ngày vui đã đến!', en: 'The big day is here!' },
-  scheduleTitle: { vi: 'Lịch trình\nngày cưới', en: 'Timeline' },
+  scheduleTitle: { vi: 'Lịch trình ngày cưới', en: 'Timeline' },
   dressCodeTitle: 'Dress code',
   loveStoryTitle: { vi: 'Chuyện tình yêu', en: 'Our love story' },
   galleryTitle: { vi: 'Album ảnh', en: 'Photo album' },

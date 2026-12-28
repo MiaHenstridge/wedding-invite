@@ -4,7 +4,7 @@ export type Text = string | { vi: string; en: string };
 export interface Person { shortName: string; fullName: string; rank: Text; bio: Text }
 export interface Family { side: Text; father: Text; mother: Text; address: Text }
 export interface WeddingEvent {
-  title: Text; start: string; lunarDate: Text;
+  title: Text; start: string; end: string; lunarDate: Text;
   venue: Text; address: Text; mapQuery: string;
 }
 

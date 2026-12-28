@@ -25,7 +25,7 @@ const events = wedding.events.map((e) => {
       <p class="place">{t.venue}</p>
       <p class="caps"><strong>{e.venue}</strong></p>
       <p>{t.address}: {e.address}</p>
-      <a class="caps directions" href={`https://www.google.com/maps/dir/?api=1&destination=${e.query}`} target="_blank" rel="noopener">
+      <a class="caps icon-link" href={`https://www.google.com/maps/dir/?api=1&destination=${e.query}`} target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" width="22" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z" /></svg>
         {t.directions}
       </a>
@@ -44,8 +44,5 @@ const events = wedding.events.map((e) => {
   .side:first-child { border-right: 2px solid; }
   .side:last-child { border-left: 2px solid; }
   .place { margin-top: var(--space); font-size: 1.125rem; }
-  .directions {
-    display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 1rem;
-    padding: 0.5rem; font-size: 1.25rem; font-weight: 700; text-decoration: none;
-  }
+  .icon-link { margin-top: 1rem; font-size: 1.25rem; }
 </style>
