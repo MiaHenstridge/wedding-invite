@@ -74,7 +74,7 @@ export const wedding: Wedding = {
 
   guestbook: true, // messages go to the same Google Sheet, so this needs rsvp.endpoint
 
-  music: 'it-just-is-feat-keshis-strat.mp3', // a file in public/audio/
+  music: 'half-as-good-as-you-tom-odell-ft-alice-merton.m4a', // a file in public/audio/
 
   thankYou: { vi: 'Sự hiện diện của quý khách là niềm vinh hạnh của gia đình chúng tôi!', en: 'Your presence is a great honour to our family!' },
 };
