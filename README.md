@@ -16,7 +16,7 @@ src/
   scripts/                     Browser code: guest name, countdown
   assets/photos/               cover/, couple/, gallery/ (resized at build)
   assets/fonts/                one folder per font (connected in styles/fonts.css)
-  assets/decor/                Flowers, seals, textures
+  assets/decor/flowers/        corners/, dividers/, accents/, backgrounds/
   layouts/BaseLayout.astro     <head>, link preview tags
 ```
 
