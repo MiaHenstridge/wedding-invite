@@ -1,4 +1,33 @@
 ---
-// TODO: floating play/pause button. Put the track in public/audio/ and load it
-// with `${import.meta.env.BASE_URL}` in front, or it will 404 on GitHub Pages.
+// Background music with an on/off button that stays at the bottom right of the screen.
+// The file is in public/audio/; its name is set in wedding.ts (music).
+import { getContent } from '../../i18n';
+const { wedding, t } = getContent(Astro.currentLocale);
+// The base path is needed on GitHub Pages, where the site may live under /repo-name/.
+const src = wedding.music && `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}audio/${encodeURIComponent(wedding.music)}`;
 ---
+{src && (
+  <audio id="music" src={src} loop preload="none"></audio>
+  <button type="button" id="music-toggle" aria-label={t.musicOn} data-on={t.musicOn} data-off={t.musicOff}>
+    <svg viewBox="0 0 24 24" width="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5Z" fill="currentColor" />
+      <path class="waves" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11" />
+      <path class="cross" d="M16 9.5l5 5M21 9.5l-5 5" />
+    </svg>
+  </button>
+)}
+
+<style>
+  button {
+    position: fixed; z-index: 10; right: 1rem; bottom: 1rem;
+    display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0;
+    border: 1px solid var(--color-flower); border-radius: 50%;
+    background: var(--color-surface); color: var(--color-accent); cursor: pointer;
+  }
+  button:focus-visible { outline: 3px solid var(--color-flower); outline-offset: 2px; }
+  button:not(.playing) .waves, .playing .cross { display: none; }
+</style>
+
+<script>
+  import '../../scripts/music';
+</script>

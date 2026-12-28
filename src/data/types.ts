@@ -22,5 +22,6 @@ export interface Wedding {
   gifts?: { side: Text; bank: Text; accountName: string; accountNumber: string }[];
   rsvp?: { endpoint: string };
   guestbook?: boolean;
+  music?: string;
   thankYou?: Text;
 }
