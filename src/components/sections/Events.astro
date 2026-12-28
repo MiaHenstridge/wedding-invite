@@ -17,9 +17,9 @@ const events = wedding.events.map((e) => {
     <article>
       <h2 class="caps">{e.title}</h2>
       <div class="when">
-        <span class="caps side">{e.time}</span>
+        <span class="caps side from-left">{e.time}</span>
         <span class="date">{e.day}<br />{e.middle}<br />{e.year.slice(-2)}</span>
-        <span class="caps side">{e.weekday}</span>
+        <span class="caps side from-right">{e.weekday}</span>
       </div>
       {e.lunar && <p>({e.lunar})</p>}
       <p class="place">{t.venue}</p>

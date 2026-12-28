@@ -5,8 +5,8 @@ const { wedding } = getContent(Astro.currentLocale);
 {!!wedding.families?.length && (
   <section id="families">
     <div class="columns">
-      {wedding.families.map((f) => (
-        <div>
+      {wedding.families.map((f, i) => (
+        <div class={i % 2 ? 'from-right' : 'from-left'}>
           <h3 class="caps">{f.side}</h3>
           <p class="parents">{f.father}<br />{f.mother}</p>
           <p><small>{f.address}</small></p>

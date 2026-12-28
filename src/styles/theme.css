@@ -13,4 +13,8 @@
   --page-width: 528px;
   --space: 1.5rem;
   --flower-size: min(17rem, 72vw); /* length of the corner flowers */
+  /* Animation as guests scroll. */
+  --reveal-time: 0.9s;      /* longer is slower */
+  --reveal-distance: 1.5rem; /* how far elements rise; 0rem only fades */
+  --reveal-side: 4rem;      /* how far elements slide in from the left or right */
 }

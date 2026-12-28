@@ -10,10 +10,10 @@ const { wedding, t } = getContent(Astro.currentLocale);
   <Monogram />
   <p class="announce">{t.announcement}</p>
   <div class="rule"></div>
-  <h2 class="couple-name">{wedding.groom.fullName}</h2>
+  <h2 class="couple-name from-left">{wedding.groom.fullName}</h2>
   <p class="rank">{wedding.groom.rank}</p>
   <p class="couple-name and">&amp;</p>
-  <h2 class="couple-name">{wedding.bride.fullName}</h2>
+  <h2 class="couple-name from-right">{wedding.bride.fullName}</h2>
   <p class="rank">{wedding.bride.rank}</p>
   <div class="guest">
     <CornerFlower design={flower} side="left" />

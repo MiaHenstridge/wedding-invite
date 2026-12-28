@@ -22,5 +22,10 @@ const description = `${t.linkPreview} – ${dateParts(mainEvent.start, lang).ful
     <meta property="og:type" content="website" />
     <meta property="og:url" content={new URL(getRelativeLocaleUrl(lang), Astro.site)} />
   </head>
-  <body><slot /></body>
+  <body>
+    <slot />
+    <script>
+      import '../scripts/reveal';
+    </script>
+  </body>
 </html>
