@@ -5,8 +5,8 @@
 import type { Wedding } from './types';
 
 export const wedding: Wedding = {
-  groom: { shortName: 'Trường Linh', fullName: 'Nguyễn Trường Linh', rank: 'Út nam', bio: '' },
-  bride: { shortName: 'Ngọc Mai', fullName: 'Nông Ngọc Mai', rank: 'Trưởng nữ', bio: '' },
+  groom: { shortName: 'Trường Linh', fullName: 'Nguyễn Trường Linh', rank: '', bio: '' },
+  bride: { shortName: 'Ngọc Mai', fullName: 'Nông Ngọc Mai', rank: '', bio: '' },
 
   families: [
     { side: 'Nhà trai', father: 'Ông [Tên Bố]', mother: 'Bà Đỗ Thị Trâm', address: 'Phường Ngọc Hà, Thành phố Hà Nội' },
