@@ -19,5 +19,5 @@ const { design, side } = Astro.props;
     background: var(--color-flower); mask: var(--design) center / contain no-repeat;
   }
   .left { left: 0; }
-  .right { right: -1.25rem; transform: scaleX(-1); } /* the stem runs off the page, leaving room for the monogram */
+  .right { right: 0; height: calc(var(--flower-size) * 0.88); transform: scaleX(-1); } /* slightly smaller, to fit whole beside the monogram */
 </style>

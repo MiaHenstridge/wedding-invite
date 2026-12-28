@@ -9,8 +9,8 @@ export const wedding: Wedding = {
   bride: { shortName: 'Ngọc Mai', fullName: 'Nông Ngọc Mai', rank: '', bio: '' },
 
   families: [
-    { side: 'Nhà trai', father: 'Ông [Tên Bố]', mother: 'Bà Đỗ Thị Trâm', address: 'Phường Ngọc Hà, Thành phố Hà Nội' },
-    { side: 'Nhà gái', father: 'Ông Nông Thái Hoàn', mother: 'Bà Trương Thị Phương Lan', address: 'Phường Xuân Đỉnh, Thành phố Hà Nội' },
+    { side: 'Nhà trai', father: 'Ông [Tên Bố]', mother: 'Bà Đỗ Thị Trâm', address: 'Ngọc Hà, Hà Nội' },
+    { side: 'Nhà gái', father: 'Ông Nông Thái Hoàn', mother: 'Bà Trương Thị Phương Lan', address: 'Xuân Đỉnh, Hà Nội' },
   ],
 
   // `start` includes the Vietnam UTC offset, so the countdown is right for guests abroad.
