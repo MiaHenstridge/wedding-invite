@@ -5,9 +5,9 @@ import { getContent, dateParts } from '../../i18n';
 
 const { wedding, t, lang, mainEvent } = getContent(Astro.currentLocale);
 
-// Uses the first photo (by filename) in src/assets/photos/cover/.
+// Uses the first photo (by filename) in src/assets/photos/cover/, except cover-bottom (the thank-you section).
 const files = import.meta.glob<{ default: ImageMetadata }>(
-  '../../assets/photos/cover/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG}',
+  ['../../assets/photos/cover/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG}', '!../../assets/photos/cover/cover-bottom.*'],
   { eager: true },
 );
 const first = Object.keys(files).sort()[0];

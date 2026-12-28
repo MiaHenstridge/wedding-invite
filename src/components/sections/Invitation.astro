@@ -1,12 +1,13 @@
 ---
 import Monogram from '../Monogram.astro';
-import CornerFlower from '../CornerFlower.astro';
-import flower from '../../assets/decor/flowers/flower-design-1.svg';
+import CornerPet from '../CornerPet.astro';
+import dog from '../../assets/decor/pets/dog-1.svg';
+import cat from '../../assets/decor/pets/cat-3.svg';
 import { getContent } from '../../i18n';
 const { wedding, t } = getContent(Astro.currentLocale);
 ---
 <section id="invitation">
-  <CornerFlower design={flower} side="right" />
+  <CornerPet design={dog} crop={[79, 51, 512, 562]} side="left" />
   <Monogram />
   <p class="announce">{t.announcement}</p>
   <div class="rule"></div>
@@ -16,18 +17,23 @@ const { wedding, t } = getContent(Astro.currentLocale);
   <h2 class="couple-name from-right">{wedding.bride.fullName}</h2>
   <p class="rank">{wedding.bride.rank}</p>
   <div class="guest">
-    <CornerFlower design={flower} side="left" />
+    <CornerPet design={cat} crop={[161, 150, 416, 622]} side="right" />
     <div class="rule"></div>
     <p class="lead caps">{t.invite}<br /><strong data-guest-name>{t.guest}</strong><br />{t.attend}</p>
   </div>
 </section>
 
 <style>
-  #invitation { position: relative; isolation: isolate; overflow-x: clip; color: var(--color-accent); padding-bottom: 0; }
-  .guest { position: relative; margin-inline: calc(var(--space) * -1); padding-inline: var(--space); } /* full width, so the flower reaches the edge */
+  #invitation {
+    --pet-width: min(10.5rem, 33vw); /* the dog */
+    --pet-top: var(--space);
+    --color-pet: color-mix(in srgb, var(--color-bg) 45%, var(--color-accent)); /* lighter than the text */
+    position: relative; isolation: isolate; overflow-x: clip; color: var(--color-accent); padding-bottom: 0;
+  }
+  .guest { --pet-width: min(8rem, 24vw); /* the cat */ --pet-top: 0rem; position: relative; margin-inline: calc(var(--space) * -1); padding-inline: var(--space); } /* full width, so the cat sits at the edge */
   h2, .rank, .and, .lead, .announce { margin: 0; }
   .announce, .lead { font-size: clamp(0.85rem, 4.2vw, 1.0625rem); } /* both invite lines share one style */
-  .lead { margin-inline: calc(var(--flower-size) * 0.4 - var(--space)); overflow-wrap: anywhere; text-wrap: balance; } /* long guest names wrap beside the flower */
+  .lead { margin-inline: calc(var(--pet-width) + 1rem - var(--space)); overflow-wrap: anywhere; text-wrap: balance; } /* long guest names wrap beside the cat */
   .announce { white-space: pre; } /* two lines on any phone */
   .and { line-height: 1.3; }
 </style>

@@ -1,14 +1,28 @@
 ---
+import { Image } from 'astro:assets';
+import photo from '../../assets/photos/cover/cover-bottom.jpg';
 import { getContent } from '../../i18n';
 const { wedding, t } = getContent(Astro.currentLocale);
 ---
 {!!wedding.thankYou?.length && (
-  <section id="thank-you" class="dark">
-    <h2 class="display">{t.thankYouTitle}</h2>
-    <p>{wedding.thankYou}</p>
+  <section id="thank-you">
+    <Image src={photo} alt="" widths={[480, 800, 1056, 1584]} sizes="(max-width: 528px) 100vw, 528px" />
+    <div class="text">
+      <h2 class="display">{t.thankYouTitle}</h2>
+      <p>{wedding.thankYou}</p>
+    </div>
   </section>
 )}
 
 <style>
-  p { margin: 0; font-size: 1.0625rem; text-wrap: balance; }
+  #thank-you { position: relative; padding: 0; color: var(--color-accent); } /* the whole photo, uncropped, sets the height */
+  #thank-you :global(img) { width: 100%; height: auto; }
+  /* The page colour fades in towards the bottom of the photo, behind the text. */
+  .text {
+    position: absolute; inset: auto 0 0; padding: 3.5rem 1rem 0.75rem;
+    background: linear-gradient(transparent, rgb(from var(--color-surface) r g b / 0.8) 3.5rem, var(--color-surface));
+  }
+  h2 { margin-bottom: 0.25rem; font-size: clamp(2rem, 10vw, 3.5rem); } /* smaller on phones, where the photo is small */
+  p { margin: 0 auto; font-size: clamp(0.9375rem, 4.3vw, 1.0625rem); line-height: 1.4; text-wrap: balance; }
+  @media (max-width: 660px) { p { max-width: calc(100vw - 8rem); } } /* stays clear of the music button */
 </style>

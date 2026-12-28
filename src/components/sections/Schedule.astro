@@ -1,6 +1,6 @@
 ---
-import CornerFlower from '../CornerFlower.astro';
-import flower from '../../assets/decor/flowers/flower-design-1.svg';
+import CornerPet from '../CornerPet.astro';
+import paws from '../../assets/decor/pets/paws-3-thin.svg'; // paws-3.svg redrawn with thin lines
 import { getContent } from '../../i18n';
 const { wedding, t, lang } = getContent(Astro.currentLocale);
 
@@ -13,21 +13,22 @@ const rows = wedding.schedule?.map(({ time, label }) => {
 ---
 {!!rows?.length && (
   <section id="schedule" class="dark">
-    <CornerFlower design={flower} side="left" />
     <h2 class="display">{t.scheduleTitle}</h2>
     <ol>
       {rows.map((s) => (
         <li><b class="from-left">{s.time}{s.half && <small>{s.half}</small>}</b><span class="dot"></span><span class="label from-right">{s.label}</span></li>
       ))}
     </ol>
+    <CornerPet design={paws} crop={[11, 14, 804, 594]} side="left" />
   </section>
 )}
 
 <style>
+  /* The paw trail runs from edge to edge, behind the text. */
   #schedule {
-    --flower-size: min(17rem, 50vw); /* smaller on phones, to stay beside the title */
-    --flower-top: 4rem;
-    --color-flower: color-mix(in srgb, var(--color-bg) 55%, var(--color-accent)); /* softer, so it stays behind the text */
+    --pet-width: 100%; --pet-edge: 0rem;
+    --pet-top: 7rem; /* larger moves the trail down */
+    --color-pet: color-mix(in srgb, var(--color-bg) 65%, var(--color-accent)); /* softer than the text in front of it */
     position: relative; isolation: isolate;
   }
   /* Equal row heights keep the dots evenly spaced, however long a label is. */

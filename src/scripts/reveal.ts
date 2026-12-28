@@ -4,8 +4,8 @@
 // Add class="from-left" or class="from-right" to any element to make it slide in from that side.
 const sideways = '.from-left, .from-right';
 // What moves: every direct child of a section, plus the pieces inside these groups, one after another.
-const selector = `main > section:not(#cover) > *, #events article > *, #invitation .guest > *, #events .when > *, ${sideways}`;
-const skip = 'dialog, template, script, article, .guest, ol'; // groups whose pieces move instead, and things that are not shown
+const selector = `main > section:not(#cover) > *, #events article > *, #invitation .guest > *, #events .when > *, #thank-you .text > *, ${sideways}`;
+const skip = '#thank-you > *, dialog, template, script, article, .guest, ol'; // groups whose pieces move instead, and things that are not shown
 
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const observer = new IntersectionObserver((entries) => {
@@ -14,7 +14,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
       target.classList.add('shown');
       observer.unobserve(target);
     });
-  }, { rootMargin: '0px 0px -40px' });
+  }); // no margin: the last line of the page sits right at the bottom edge and must still appear
 
   const elements: Element[] = [];
   document.querySelectorAll(selector).forEach((element) => {
