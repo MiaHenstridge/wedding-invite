@@ -1,0 +1,23 @@
+---
+import '../styles/global.css';
+import { wedding, mainEvent, formatDate } from '../data/wedding';
+
+const title = `${wedding.groom.shortName} & ${wedding.bride.shortName}`;
+const description = `Trân trọng kính mời – ${formatDate(mainEvent.start)}`;
+---
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <!-- Preview card in Zalo / Messenger. TODO: add public/og-image.jpg and an og:image tag. -->
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={new URL(import.meta.env.BASE_URL, Astro.site)} />
+  </head>
+  <body><slot /></body>
+</html>

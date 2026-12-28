@@ -1,0 +1,20 @@
+---
+import { wedding } from '../../data/wedding';
+// TODO: bank QR images, copy-account-number button
+---
+{!!wedding.gifts?.length && (
+  <section id="gift-box">
+    <h2>Hộp mừng cưới</h2>
+    <details>
+      <summary>Nhấn để mở</summary>
+      <div class="columns">
+        {wedding.gifts.map((g) => (
+          <div>
+            <h3>{g.side}</h3>
+            <p>{g.bank}<br />{g.accountName}<br /><strong>{g.accountNumber}</strong></p>
+          </div>
+        ))}
+      </div>
+    </details>
+  </section>
+)}

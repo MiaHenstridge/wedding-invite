@@ -1,0 +1,15 @@
+---
+import { wedding } from '../../data/wedding';
+// TODO: portraits from src/assets/photos/couple/
+---
+{!!wedding.loveStory?.length && (
+  <section id="love-story">
+    <h2>Chuyện tình yêu</h2>
+    {wedding.loveStory.map((m) => (
+      <article>
+        <h3>{m.date} – {m.title}</h3>
+        <p>{m.text}</p>
+      </article>
+    ))}
+  </section>
+)}

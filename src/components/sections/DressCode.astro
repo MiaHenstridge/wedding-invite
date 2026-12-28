@@ -1,0 +1,16 @@
+---
+import { wedding } from '../../data/wedding';
+---
+{!!wedding.dressCode?.length && (
+  <section id="dress-code">
+    <h2>Dress code</h2>
+    <div class="swatches">
+      {wedding.dressCode.map((c) => <span style={`background:${c}`} />)}
+    </div>
+  </section>
+)}
+
+<style>
+  .swatches { display: flex; justify-content: center; gap: 1rem; }
+  span { width: 2.5rem; height: 2.5rem; border-radius: 50%; border: 1px solid #0002; }
+</style>

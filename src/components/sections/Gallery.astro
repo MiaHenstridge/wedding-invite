@@ -1,0 +1,58 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+// Drop photos into src/assets/photos/gallery/ and they appear here, sorted by filename.
+const files = import.meta.glob<{ default: ImageMetadata }>(
+  '../../assets/photos/gallery/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG}',
+  { eager: true },
+);
+const photos = Object.keys(files).sort().map((path) => files[path].default);
+// TODO: tap to open full screen
+---
+{photos.length > 0 && (
+  <section id="gallery">
+    <h2>Album ảnh</h2>
+    <div class="track" tabindex="0" role="group" aria-label="Album ảnh">
+      {photos.map((p, i) => (
+        <Image src={p} alt={`Ảnh cưới ${i + 1}`} widths={[480, 720, 1080]} sizes="(max-width: 480px) 78vw, 375px" />
+      ))}
+    </div>
+    {photos.length > 1 && (
+      <div class="controls">
+        <button type="button" data-step="-1" aria-label="Ảnh trước">‹</button>
+        <span class="counter">1 / {photos.length}</span>
+        <button type="button" data-step="1" aria-label="Ảnh sau">›</button>
+      </div>
+    )}
+  </section>
+)}
+
+<style>
+  #gallery {
+    --slide-width: 78%;   /* 100% shows one photo at a time, with no neighbours peeking in */
+    --slide-shape: 2 / 3; /* width / height */
+    padding-inline: 0;
+  }
+  .track {
+    display: flex; gap: 0.75rem;
+    padding-inline: calc((100% - var(--slide-width)) / 2);
+    overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+  }
+  .track::-webkit-scrollbar { display: none; }
+  .track :global(img) {
+    flex: 0 0 100%; width: 100%; height: auto; aspect-ratio: var(--slide-shape);
+    object-fit: cover; scroll-snap-align: center; border-radius: 0.5rem;
+  }
+  .controls { display: flex; justify-content: center; align-items: center; gap: 1rem; margin-top: 1rem; }
+  button {
+    width: 2.75rem; height: 2.75rem; border: 1px solid; border-radius: 50%;
+    background: none; color: var(--color-accent); font-size: 1.5rem; line-height: 1; cursor: pointer;
+  }
+  button:disabled { opacity: 0.3; cursor: default; }
+  @media (prefers-reduced-motion: no-preference) { .track { scroll-behavior: smooth; } }
+</style>
+
+<script>
+  import '../../scripts/gallery';
+</script>

@@ -1,0 +1,17 @@
+---
+import { wedding } from '../../data/wedding';
+---
+<section id="invitation">
+  <p>TRÂN TRỌNG BÁO TIN<br />LỄ THÀNH HÔN CỦA CON CHÚNG TÔI</p>
+  <h2 class="couple-name">{wedding.groom.fullName}</h2>
+  <p>{wedding.groom.rank}</p>
+  <p class="couple-name">&amp;</p>
+  <h2 class="couple-name">{wedding.bride.fullName}</h2>
+  <p>{wedding.bride.rank}</p>
+
+  <p>Trân trọng kính mời<br /><strong data-guest-name>Quý khách</strong><br />đến tham dự</p>
+</section>
+
+<script>
+  import '../../scripts/guest-name';
+</script>

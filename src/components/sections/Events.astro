@@ -1,0 +1,22 @@
+---
+import { wedding, formatDate, formatTime } from '../../data/wedding';
+---
+<section id="events">
+  {wedding.events.map((e) => {
+    const q = encodeURIComponent(e.mapQuery);
+    return (
+      <article>
+        <h2>{e.title}</h2>
+        <p><strong>{formatTime(e.start)}</strong> – {formatDate(e.start)}</p>
+        {e.lunarDate && <p>({e.lunarDate})</p>}
+        <p>{e.venue}<br /><small>{e.address}</small></p>
+        <iframe
+          title={`Bản đồ: ${e.venue}`}
+          src={`https://www.google.com/maps?q=${q}&output=embed`}
+          width="100%" height="240" style="border:0" loading="lazy"
+        />
+        <a href={`https://www.google.com/maps/dir/?api=1&destination=${q}`} target="_blank" rel="noopener">Chỉ đường</a>
+      </article>
+    );
+  })}
+</section>

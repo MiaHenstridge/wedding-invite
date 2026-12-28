@@ -1,0 +1,14 @@
+/* The look of the invite: change colours and fonts here, not in components. */
+:root {
+  --color-bg: #afa4ce;      /* Lavender, 15-3817 TCX: behind the invite on wide screens */
+  --color-surface: #f0eee9; /* Cloud Dancer, 11-4201 TCX: the invite itself */
+  --color-text: #2f2140;    /* darker shade of the purple, for small text */
+  --color-accent: #563474;  /* Tillandsia Purple, 19-3638 TCX: names, headings, buttons */
+  --color-link: #526e3e;    /* green, 4215 C: links such as "Chỉ đường" */
+  /* Font files are connected in fonts.css. */
+  --font-body: 'UTM Bembo', Georgia, 'Times New Roman', serif;
+  --font-heading: 'UTM Bembo', Georgia, 'Times New Roman', serif;
+  --font-script: 'UTM Yves KT', cursive; /* the couple's names */
+  --page-width: 480px;
+  --space: 1.5rem;
+}

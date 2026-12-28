@@ -1,0 +1,27 @@
+---
+import { mainEvent } from '../../data/wedding';
+
+// The first 10 characters are the local (Vietnam) date.
+const [year, month, day] = mainEvent.start.slice(0, 10).split('-').map(Number);
+const daysInMonth = new Date(Date.UTC(year, month, 0)).getUTCDate();
+const blanks = (new Date(Date.UTC(year, month - 1, 1)).getUTCDay() + 6) % 7; // week starts Monday
+const cells = [...Array(blanks).fill(null), ...Array.from({ length: daysInMonth }, (_, i) => i + 1)];
+// TODO: "Thêm vào lịch" (.ics download)
+---
+<section id="calendar">
+  <h2>Tháng {month} / {year}</h2>
+  <div class="grid">
+    {['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'].map((d) => <strong>{d}</strong>)}
+    {cells.map((d) => <span class:list={{ wedding: d === day }}>{d}</span>)}
+  </div>
+  <p data-countdown={mainEvent.start}></p>
+</section>
+
+<style>
+  .grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.5rem; }
+  .wedding { background: var(--color-accent); color: var(--color-surface); border-radius: 999px; }
+</style>
+
+<script>
+  import '../../scripts/countdown';
+</script>

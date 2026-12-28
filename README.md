@@ -1,0 +1,39 @@
+# Wedding invite
+
+Static site built with [Astro](https://astro.build), hosted on GitHub Pages.
+
+```
+.github/workflows/deploy.yml   Builds and publishes on every push to main
+backend/                       RSVP / guestbook storage (not part of the site)
+public/audio/                  Background music, served as is
+src/
+  data/wedding.ts              ALL text: names, dates, venues, bank details
+  styles/theme.css             Colours and fonts
+  pages/index.astro            Section order
+  components/sections/         One file per section
+  components/overlays/         Envelope opening, music button
+  scripts/                     Browser code: guest name, countdown
+  assets/photos/               cover/, couple/, gallery/ (resized at build)
+  assets/fonts/                one folder per font (connected in styles/fonts.css)
+  assets/decor/                Flowers, seals, textures
+  layouts/BaseLayout.astro     <head>, link preview tags
+```
+
+## Run
+
+```
+npm install
+npm run dev
+```
+
+## Publish
+
+1. Push this folder to the `main` branch of a GitHub repository.
+2. In the repository: Settings > Pages > Source: **GitHub Actions**.
+3. Run the workflow again from the Actions tab if the first run failed before step 2.
+
+Personal links: add `?to=Anh%20Minh` to the site address.
+
+## Still to build
+
+Search for `TODO` in `src/`.

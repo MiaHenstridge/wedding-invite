@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Envelope from '../components/overlays/Envelope.astro';
+import MusicToggle from '../components/overlays/MusicToggle.astro';
+import Cover from '../components/sections/Cover.astro';
+import Families from '../components/sections/Families.astro';
+import Invitation from '../components/sections/Invitation.astro';
+import Events from '../components/sections/Events.astro';
+import CalendarCountdown from '../components/sections/CalendarCountdown.astro';
+import Schedule from '../components/sections/Schedule.astro';
+import DressCode from '../components/sections/DressCode.astro';
+import LoveStory from '../components/sections/LoveStory.astro';
+import Gallery from '../components/sections/Gallery.astro';
+import Rsvp from '../components/sections/Rsvp.astro';
+import Guestbook from '../components/sections/Guestbook.astro';
+import GiftBox from '../components/sections/GiftBox.astro';
+import ThankYou from '../components/sections/ThankYou.astro';
+---
+<BaseLayout>
+  <Envelope />
+  <MusicToggle />
+  <!-- Reorder or delete a line to reorder or drop a section. -->
+  <main>
+    <Cover />
+    <Families />
+    <Invitation />
+    <Events />
+    <CalendarCountdown />
+    <Schedule />
+    <DressCode />
+    <LoveStory />
+    <Gallery />
+    <Rsvp />
+    <Guestbook />
+    <GiftBox />
+    <ThankYou />
+  </main>
+</BaseLayout>

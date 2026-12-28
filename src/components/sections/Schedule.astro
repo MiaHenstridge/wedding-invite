@@ -1,0 +1,9 @@
+---
+import { wedding } from '../../data/wedding';
+---
+{!!wedding.schedule?.length && (
+  <section id="schedule">
+    <h2>Lịch trình ngày cưới</h2>
+    {wedding.schedule.map((s) => <p><strong>{s.time}</strong> {s.label}</p>)}
+  </section>
+)}

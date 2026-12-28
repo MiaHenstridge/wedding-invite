@@ -1,0 +1,25 @@
+---
+import { wedding } from '../../data/wedding';
+---
+{!!wedding.families?.length && (
+  <section id="families">
+    <div class="columns">
+      {wedding.families.map((f) => (
+        <div>
+          <h3>{f.side}</h3>
+          <p>{f.father}<br />{f.mother}</p>
+          <p><small>{f.address}</small></p>
+        </div>
+      ))}
+    </div>
+  </section>
+)}
+
+<style>
+  #families {
+    display: grid; align-content: center;
+    min-height: min(100svh, 800px); /* fills the screen, like the cover; delete to fit the text */
+    background: var(--color-surface);
+    color: var(--color-accent);
+  }
+</style>

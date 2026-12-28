@@ -1,0 +1,23 @@
+@import './fonts.css';
+@import './theme.css';
+
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  line-height: 1.6;
+}
+main { max-width: var(--page-width); margin-inline: auto; background: var(--color-surface); }
+section { padding: calc(var(--space) * 2) var(--space); text-align: center; }
+h1, h2, h3 { font-family: var(--font-heading); color: var(--color-accent); line-height: 1.25; }
+.couple-name {
+  font-family: var(--font-script);
+  font-size: clamp(1.8rem, 9vw, 2.5rem); /* keeps a full name on one line on small phones */
+  font-weight: 400;
+  line-height: 1.5;
+}
+img, iframe { display: block; max-width: 100%; }
+a { color: var(--color-link); }
+.columns { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space); }
