@@ -1,0 +1,23 @@
+---
+// A flower drawing behind the text, on one side of the page.
+// It starts at the top of the nearest parent with position: relative.
+// The section needs isolation: isolate. Size and colour are in theme.css.
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  design: ImageMetadata; // an SVG from assets/decor/flowers/, with its stem at the bottom left
+  side: 'left' | 'right'; // right is mirrored horizontally
+}
+const { design, side } = Astro.props;
+---
+<div class:list={['flower', side]} style={`--design: url("${design.src}"); --ratio: ${design.width / design.height}`} aria-hidden="true"></div>
+
+<style>
+  .flower {
+    position: absolute; top: 0; z-index: -1; pointer-events: none;
+    height: var(--flower-size); aspect-ratio: var(--ratio);
+    background: var(--color-flower); mask: var(--design) center / contain no-repeat;
+  }
+  .left { left: 0; }
+  .right { right: -1.25rem; transform: scaleX(-1); } /* the stem runs off the page, leaving room for the monogram */
+</style>

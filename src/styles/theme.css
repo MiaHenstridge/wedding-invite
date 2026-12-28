@@ -5,10 +5,12 @@
   --color-text: #2f2140;    /* darker shade of the purple, for small text */
   --color-accent: #563474;  /* Tillandsia Purple, 19-3638 TCX: names, headings, buttons */
   --color-link: #526e3e;    /* green, 4215 C: links such as "Chỉ đường" */
+  --color-flower: var(--color-bg); /* corner flowers: the lighter purple */
   /* Font files are connected in fonts.css. */
   --font-body: 'UTM Bembo', Georgia, 'Times New Roman', serif;
   --font-heading: 'UTM Bembo', Georgia, 'Times New Roman', serif;
   --font-script: 'UTM Yves KT', cursive; /* the couple's names */
   --page-width: 480px;
   --space: 1.5rem;
+  --flower-size: min(17rem, 72vw); /* length of the corner flowers */
 }
