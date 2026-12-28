@@ -97,7 +97,7 @@ export const labels = {
   countdown: { vi: 'Cùng đếm ngược đến ngày chung đôi', en: 'Counting down to our big day' },
   countdownUnits: { vi: ['ngày', 'giờ', 'phút', 'giây'], en: ['days', 'hours', 'minutes', 'seconds'] },
   countdownDone: { vi: 'Ngày vui đã đến!', en: 'The big day is here!' },
-  scheduleTitle: { vi: 'Lịch trình ngày cưới', en: 'Timeline' },
+  scheduleTitle: { vi: 'Lịch trình', en: 'Timeline' },
   dressCodeTitle: 'Dress code',
   loveStoryTitle: { vi: 'Chuyện tình yêu', en: 'Our love story' },
   galleryTitle: { vi: 'Album ảnh', en: 'Photo album' },
