@@ -1,0 +1,17 @@
+---
+import { wedding } from '../data/wedding';
+// First letter of each given name (the last word of shortName).
+const initial = (name: string) => name.trim().split(' ').at(-1)![0];
+---
+<svg viewBox="0 0 100 150" width="92" role="presentation" fill="none" stroke="currentColor">
+  <ellipse cx="50" cy="75" rx="44" ry="69" stroke-width="1.5" />
+  <ellipse cx="50" cy="75" rx="40" ry="65" stroke-width="0.6" />
+  <g fill="currentColor" stroke="none" font-size="50" text-anchor="middle">
+    <text x="39" y="78">{initial(wedding.groom.shortName)}</text>
+    <text x="59" y="104">{initial(wedding.bride.shortName)}</text>
+  </g>
+</svg>
+
+<style>
+  svg { display: block; margin: 0 auto var(--space); color: var(--color-accent); font-family: var(--font-heading); }
+</style>

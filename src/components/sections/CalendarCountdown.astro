@@ -7,19 +7,38 @@ const daysInMonth = new Date(Date.UTC(year, month, 0)).getUTCDate();
 const blanks = (new Date(Date.UTC(year, month - 1, 1)).getUTCDay() + 6) % 7; // week starts Monday
 const cells = [...Array(blanks).fill(null), ...Array.from({ length: daysInMonth }, (_, i) => i + 1)];
 // TODO: "Thêm vào lịch" (.ics download)
+const monthName = new Intl.DateTimeFormat('en-US', { month: 'long', timeZone: 'UTC' }).format(new Date(Date.UTC(year, month - 1, 1)));
 ---
 <section id="calendar">
-  <h2>Tháng {month} / {year}</h2>
+  <h2><span class="year">{year}</span><span class="month">{monthName}</span></h2>
   <div class="grid">
-    {['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'].map((d) => <strong>{d}</strong>)}
-    {cells.map((d) => <span class:list={{ wedding: d === day }}>{d}</span>)}
+    {['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'].map((d) => <span>{d}</span>)}
+    {cells.map((d) => d === day ? (
+      <strong class="wedding">
+        <svg viewBox="0 0 48 44" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M24 41C10 31 3 23 3 14A10.5 10.5 0 0 1 24 10 10.5 10.5 0 0 1 45 14C45 23 38 31 24 41Z" /></svg>
+        {d}
+      </strong>
+    ) : <span>{d}</span>)}
   </div>
-  <p data-countdown={mainEvent.start}></p>
+  <p class="lead">Cùng đếm ngược đến ngày chung đôi</p>
+  <div class="countdown" data-countdown={mainEvent.start}>
+    {['ngày', 'giờ', 'phút', 'giây'].map((unit) => <span><b data-value>0</b><small>{unit}</small></span>)}
+  </div>
 </section>
 
 <style>
-  .grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.5rem; }
-  .wedding { background: var(--color-accent); color: var(--color-surface); border-radius: 999px; }
+  #calendar { color: var(--color-accent); }
+  h2 { font-weight: 400; margin: 0 0 var(--space); }
+  .year { display: block; font-size: 5.5rem; line-height: 1; }
+  .month { display: block; margin-top: -1.6rem; font-size: 3.25rem; font-style: italic; line-height: 1; }
+  .grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.75rem 0.25rem; }
+  .wedding { position: relative; }
+  .wedding svg { position: absolute; left: 50%; top: 54%; width: 2.7rem; transform: translate(-50%, -50%); }
+  .lead { margin: calc(var(--space) * 1.5) 0 0.5rem; font-size: 1.125rem; }
+  .countdown { display: flex; justify-content: center; font-size: 1.125rem; }
+  .countdown span { width: 4.5rem; position: relative; }
+  .countdown span + span::before { content: ':'; position: absolute; left: -0.2rem; top: 0; font-size: 2.25rem; line-height: 1.1; }
+  .countdown b { display: block; font-size: 2.5rem; font-weight: 400; line-height: 1.1; }
 </style>
 
 <script>

@@ -35,11 +35,12 @@ export const wedding: Wedding = {
   ],
   mainEventIndex: 0, // used by the cover, calendar and countdown
 
+  // icon: camera, rings, dining or heart (optional)
   schedule: [
-    { time: '11:00', label: 'Đón khách, chụp ảnh lưu niệm' },
-    { time: '11:30', label: 'Làm lễ và trao nhẫn' },
-    { time: '12:00', label: 'Khai tiệc' },
-    { time: '14:00', label: 'Chia tay, hẹn ngày gặp lại' },
+    { time: '11:00', label: 'Đón khách, chụp ảnh lưu niệm', icon: 'camera' },
+    { time: '11:30', label: 'Làm lễ và trao nhẫn', icon: 'rings' },
+    { time: '12:00', label: 'Khai tiệc', icon: 'dining' },
+    { time: '14:00', label: 'Chia tay, hẹn ngày gặp lại', icon: 'heart' },
   ],
 
   // loveStory: [

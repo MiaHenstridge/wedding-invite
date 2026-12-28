@@ -1,9 +1,35 @@
 ---
 import { wedding } from '../../data/wedding';
+import type { ScheduleIcon } from '../../data/types';
+
+const icons: Record<ScheduleIcon, string> = {
+  camera: 'M6 16h8l3-5h14l3 5h8v22H6ZM24 19a7.5 7.5 0 1 0 0 15 7.5 7.5 0 0 0 0-15Z',
+  rings: 'M17 17a11 11 0 1 0 0 22 11 11 0 0 0 0-22ZM31 17a11 11 0 1 0 0 22 11 11 0 0 0 0-22ZM27 8h8l3 4-7 5-7-5Z',
+  dining: 'M12 7v34M7 7v9a5 5 0 0 0 10 0V7M36 41V7c-6 3-8 10-8 18h8',
+  heart: 'M24 40C11 31 6 24 6 16.500A9 9 0 0 1 24 14 9 9 0 0 1 42 16.500C42 24 37 31 24 40Z',
+};
 ---
 {!!wedding.schedule?.length && (
-  <section id="schedule">
-    <h2>Lịch trình ngày cưới</h2>
-    {wedding.schedule.map((s) => <p><strong>{s.time}</strong> {s.label}</p>)}
+  <section id="schedule" class="dark">
+    <h2 class="display">Timeline</h2>
+    <ol>
+      {wedding.schedule.map((s) => (
+        <li>
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+            <path d={icons[s.icon ?? 'heart']} />
+          </svg>
+          <span class="line"></span>
+          <div><b>{s.time}</b>{s.label}</div>
+        </li>
+      ))}
+    </ol>
   </section>
 )}
+
+<style>
+  ol { list-style: none; margin: 0 auto; padding: 0; max-width: 22rem; }
+  li { display: grid; grid-template-columns: 3.25rem minmax(1.5rem, 4.5rem) 1fr; gap: 1rem; align-items: start; text-align: left; }
+  li + li { margin-top: var(--space); }
+  .line { height: 2px; margin-top: 1.4rem; background: currentColor; }
+  b { display: block; font-size: 2rem; font-weight: 400; line-height: 1.4; }
+</style>

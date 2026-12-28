@@ -1,22 +1,58 @@
 ---
 import { wedding, formatDate, formatTime } from '../../data/wedding';
+
+const events = wedding.events.map((e) => {
+  const [weekday, date] = formatDate(e.start).split(', ');
+  const [day, month, year] = date.split('/');
+  const [hour, minute] = formatTime(e.start).split(':');
+  return {
+    ...e, weekday, day, month, year: year.slice(-2),
+    time: `${Number(hour)} giờ${minute === '00' ? '' : ` ${minute}`}`,
+    lunar: e.lunarDate && `Tức ${e.lunarDate[0].toLowerCase()}${e.lunarDate.slice(1)}`,
+    query: encodeURIComponent(e.mapQuery),
+  };
+});
 ---
 <section id="events">
-  {wedding.events.map((e) => {
-    const q = encodeURIComponent(e.mapQuery);
-    return (
-      <article>
-        <h2>{e.title}</h2>
-        <p><strong>{formatTime(e.start)}</strong> – {formatDate(e.start)}</p>
-        {e.lunarDate && <p>({e.lunarDate})</p>}
-        <p>{e.venue}<br /><small>{e.address}</small></p>
-        <iframe
-          title={`Bản đồ: ${e.venue}`}
-          src={`https://www.google.com/maps?q=${q}&output=embed`}
-          width="100%" height="240" style="border:0" loading="lazy"
-        />
-        <a href={`https://www.google.com/maps/dir/?api=1&destination=${q}`} target="_blank" rel="noopener">Chỉ đường</a>
-      </article>
-    );
-  })}
+  {events.map((e) => (
+    <article>
+      <h2 class="caps">{e.title}</h2>
+      <div class="when">
+        <span class="caps side">{e.time}</span>
+        <span class="date">{e.day}<br />{e.month}<br />{e.year}</span>
+        <span class="caps side">{e.weekday}</span>
+      </div>
+      {e.lunar && <p>({e.lunar})</p>}
+      <p class="place">Địa điểm</p>
+      <p class="caps"><strong>{e.venue}</strong></p>
+      <p>Địa chỉ: {e.address}</p>
+      <a class="caps directions" href={`https://www.google.com/maps/dir/?api=1&destination=${e.query}`} target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="22" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z" /></svg>
+        Chỉ đường
+      </a>
+      <iframe
+        title={`Bản đồ: ${e.venue}`}
+        src={`https://www.google.com/maps?q=${e.query}&output=embed`}
+        width="100%" height="240" loading="lazy"
+      />
+    </article>
+  ))}
 </section>
+
+<style>
+  #events { color: var(--color-accent); padding-top: 0.5rem; }
+  article + article { margin-top: calc(var(--space) * 3); }
+  h2 { font-size: 1.35rem; margin: 0 0 var(--space); }
+  p { margin: 0.25rem 0; text-wrap: balance; }
+  .when { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; margin-bottom: 1rem; font-size: 1.0625rem; }
+  .date { padding-inline: 1.25rem; font-size: 2.75rem; line-height: 1.1; }
+  .side { position: relative; padding-block: 0.6rem; }
+  .side:first-child { border-right: 2px solid; }
+  .side:last-child { border-left: 2px solid; }
+  .place { margin-top: var(--space); font-size: 1.125rem; }
+  .directions {
+    display: inline-flex; align-items: center; gap: 0.4rem; margin: 1rem 0 var(--space);
+    padding: 0.5rem; font-size: 1.25rem; font-weight: 700; text-decoration: none;
+  }
+  iframe { border: 0; border-radius: 0.5rem; }
+</style>

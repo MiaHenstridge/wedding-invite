@@ -11,6 +11,7 @@ src/
   styles/theme.css             Colours and fonts
   pages/index.astro            Section order
   components/sections/         One file per section
+  components/Monogram.astro     Initials in an oval (from your names)
   components/overlays/         Envelope opening, music button
   scripts/                     Browser code: guest name, countdown
   assets/photos/               cover/, couple/, gallery/ (resized at build)

@@ -18,6 +18,17 @@ h1, h2, h3 { font-family: var(--font-heading); color: var(--color-accent); line-
   font-weight: 400;
   line-height: 1.5;
 }
+.display { /* large decorative titles */
+  font-size: clamp(2.6rem, 13vw, 3.5rem);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.15;
+  margin-block: 0 var(--space);
+}
+.rule { width: 2px; height: 3rem; margin: var(--space) auto; background: currentColor; } /* short vertical line */
+.caps { text-transform: uppercase; }
+.dark { background: var(--color-accent); color: var(--color-surface); }
+.dark :is(h1, h2, h3) { color: inherit; }
 img, iframe { display: block; max-width: 100%; }
 a { color: var(--color-link); }
 .columns { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space); }

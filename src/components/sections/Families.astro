@@ -6,7 +6,7 @@ import { wedding } from '../../data/wedding';
     <div class="columns">
       {wedding.families.map((f) => (
         <div>
-          <h3>{f.side}</h3>
+          <h3 class="caps">{f.side}</h3>
           <p>{f.father}<br />{f.mother}</p>
           <p><small>{f.address}</small></p>
         </div>
@@ -16,10 +16,8 @@ import { wedding } from '../../data/wedding';
 )}
 
 <style>
-  #families {
-    display: grid; align-content: center;
-    min-height: min(100svh, 800px); /* fills the screen, like the cover; delete to fit the text */
-    background: var(--color-surface);
-    color: var(--color-accent);
-  }
+  #families { color: var(--color-accent); padding-bottom: 0; }
+  .columns { gap: 1rem; }
+  h3 { font-size: 1rem; margin: 0 0 0.25rem; }
+  p { margin: 0 0 0.25rem; text-wrap: balance; }
 </style>

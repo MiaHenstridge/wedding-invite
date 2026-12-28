@@ -2,8 +2,12 @@
 import { wedding } from '../../data/wedding';
 ---
 {!!wedding.thankYou?.length && (
-  <section id="thank-you">
-    <h2>Thank you</h2>
+  <section id="thank-you" class="dark">
+    <h2 class="display">Thank you</h2>
     <p>{wedding.thankYou}</p>
   </section>
 )}
+
+<style>
+  p { margin: 0; font-size: 1.0625rem; text-wrap: balance; }
+</style>

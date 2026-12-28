@@ -8,5 +8,3 @@ dist/
 /private/
 *.csv
 *.xlsx
-
-assets/**

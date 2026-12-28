@@ -1,16 +1,27 @@
 ---
 import { wedding } from '../../data/wedding';
+import Monogram from '../Monogram.astro';
 ---
 <section id="invitation">
-  <p>TRÂN TRỌNG BÁO TIN<br />LỄ THÀNH HÔN CỦA CON CHÚNG TÔI</p>
+  <Monogram />
+  <p class="announce">TRÂN TRỌNG BÁO TIN<br />LỄ THÀNH HÔN CỦA CON CHÚNG TÔI</p>
+  <div class="rule"></div>
   <h2 class="couple-name">{wedding.groom.fullName}</h2>
-  <p>{wedding.groom.rank}</p>
-  <p class="couple-name">&amp;</p>
+  <p class="rank">{wedding.groom.rank}</p>
+  <p class="couple-name and">&amp;</p>
   <h2 class="couple-name">{wedding.bride.fullName}</h2>
-  <p>{wedding.bride.rank}</p>
-
-  <p>Trân trọng kính mời<br /><strong data-guest-name>Quý khách</strong><br />đến tham dự</p>
+  <p class="rank">{wedding.bride.rank}</p>
+  <div class="rule"></div>
+  <p class="lead">Trân trọng kính mời<br /><strong data-guest-name>Quý khách</strong><br />đến tham dự</p>
 </section>
+
+<style>
+  #invitation { color: var(--color-accent); padding-bottom: 0; }
+  h2, .rank, .and, .lead, .announce { margin: 0; }
+  .lead { font-size: 1.0625rem; }
+  .announce { font-size: clamp(0.85rem, 4.2vw, 1.0625rem); white-space: nowrap; } /* two lines on any phone */
+  .and { line-height: 1.3; }
+</style>
 
 <script>
   import '../../scripts/guest-name';
