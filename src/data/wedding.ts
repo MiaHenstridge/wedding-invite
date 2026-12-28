@@ -2,7 +2,7 @@
 // Plain text without vi/en shows the same in both.
 // This file is published: do not put guest lists or private notes in it.
 
-// Comment out families, schedule, loveStory, dressCode, gifts, rsvp or thankYou to hide that section.
+// Comment out families, schedule, loveStory, dressCode, gifts, rsvp, guestbook or thankYou to hide that section.
 import type { Wedding } from './types';
 
 export const wedding: Wedding = {
@@ -72,6 +72,8 @@ export const wedding: Wedding = {
   // While this is empty, the form only shows in `npm run dev`.
   rsvp: { endpoint: 'https://script.google.com/macros/s/AKfycbwM_LqpGwhA29EbqgbqbxuHe47zrG93lh_ZBRILNjw-KUDWw_Mx41ae4TiTlt7cgUDFGA/exec' },
 
+  guestbook: true, // messages go to the same Google Sheet, so this needs rsvp.endpoint
+
   thankYou: { vi: 'Sự hiện diện của quý khách là niềm vinh hạnh của gia đình chúng tôi!', en: 'Your presence is a great honour to our family!' },
 };
 
@@ -119,5 +121,16 @@ export const labels = {
   rsvpDone: { vi: 'Cảm ơn quý khách đã phản hồi!', en: 'Thank you for your reply!' },
   rsvpChange: { vi: 'Thay đổi câu trả lời', en: 'Change my reply' },
   rsvpError: { vi: 'Chưa gửi được. Quý khách vui lòng thử lại.', en: 'Your reply was not sent. Please try again.' },
+  guestbookTitle: { vi: 'Sổ lưu bút', en: 'Guestbook' },
+  guestbookIntro: {
+    vi: 'Gửi lời chúc đến cô dâu chú rể.',
+    en: 'Leave a message for the couple.',
+  },
+  guestbookName: { vi: 'Họ và tên', en: 'Your name' },
+  guestbookMessage: { vi: 'Lời chúc', en: 'Your message' },
+  guestbookSend: { vi: 'Gửi lời chúc', en: 'Send message' },
+  guestbookSending: { vi: 'Đang gửi…', en: 'Sending…' },
+  guestbookDone: { vi: 'Cảm ơn lời chúc của quý khách!', en: 'Thank you for your message!' },
+  guestbookError: { vi: 'Chưa gửi được. Quý khách vui lòng thử lại.', en: 'Your message was not sent. Please try again.' },
   thankYouTitle: 'Thank you',
 };

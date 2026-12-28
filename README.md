@@ -37,7 +37,7 @@ npm run dev
 
 Personal links: add `?to=Anh%20Minh` to the site address, or `en/?to=Minh` for the English version.
 Group links: `?to=Nhóm%20bạn%20cấp%203&group=1`. Each person then types their own name in the RSVP form.
-RSVP setup: see `backend/README.md`.
+RSVP and guestbook setup: see `backend/README.md`.
 
 ## Still to build
 

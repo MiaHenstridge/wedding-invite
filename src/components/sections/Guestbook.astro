@@ -1,4 +1,55 @@
 ---
-// TODO: form (name + message) and the list of wishes.
-// Needs a backend: see backend/README.md.
+// Guests leave a message; it is saved in the "Lưu bút" tab of the RSVP Google Sheet.
+// Only messages ticked in that sheet are shown here: see backend/README.md.
+import { getContent } from '../../i18n';
+const { wedding, t, lang } = getContent(Astro.currentLocale);
+const endpoint = wedding.rsvp?.endpoint ?? '';
 ---
+{wedding.guestbook && endpoint && (
+  <section id="guestbook">
+    <h2 class="display">{t.guestbookTitle}</h2>
+    <p class="intro">{t.guestbookIntro}</p>
+    <form data-endpoint={endpoint} data-lang={lang}>
+      <label>{t.guestbookName}<input name="name" required maxlength="80" autocomplete="name" /></label>
+      <label>{t.guestbookMessage}<textarea name="message" required maxlength="500" rows="4"></textarea></label>
+      <input class="trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      <button data-sending={t.guestbookSending}>{t.guestbookSend}</button>
+      <p class="status" role="status" data-done={t.guestbookDone} data-error={t.guestbookError}></p>
+    </form>
+    <ul tabindex="0" aria-label={t.guestbookTitle} hidden></ul>
+    <template><li><p class="from"></p><p class="date"></p><p class="message"></p></li></template>
+  </section>
+)}
+
+<style>
+  #guestbook { position: relative; overflow-x: clip; color: var(--color-accent); }
+  .intro { margin: 0 auto var(--space); max-width: 24rem; text-wrap: balance; }
+  form { display: grid; gap: 1.25rem; max-width: 24rem; margin-inline: auto; text-align: left; }
+  input, textarea {
+    display: block; width: 100%; margin-top: 0.35rem; padding: 0.6rem 0.75rem;
+    border: 1px solid var(--color-accent); border-radius: 0.5rem; resize: vertical;
+    background: #fff; color: var(--color-text); font: inherit; /* 16px or more, or iPhones zoom in */
+  }
+  button {
+    min-height: 2.75rem; padding: 0.6rem 1.5rem; border: 0; border-radius: 2rem;
+    background: var(--color-accent); color: var(--color-surface); font: inherit; font-weight: 700; cursor: pointer;
+  }
+  button:disabled { opacity: 0.6; cursor: default; }
+  :is(input, textarea, button, ul):focus-visible { outline: 3px solid var(--color-flower); outline-offset: 2px; }
+  .status { margin: 0; text-align: center; text-wrap: balance; }
+  .status:empty { display: none; }
+  .status.failed { color: #a3262a; }
+  .trap { position: absolute; left: -999rem; width: 1px; }
+  ul { list-style: none; max-width: 24rem; max-height: 22rem; margin: calc(var(--space) * 1.5) auto 0; padding: 0; text-align: left; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--color-flower) transparent; } /* a long list scrolls inside its own box */
+  li { padding: 0.75rem 0.5rem; }
+  li + li { border-top: 1px dashed var(--color-flower); }
+  li p { margin: 0; overflow-wrap: anywhere; }
+  .from { font-weight: 700; }
+  .date { font-size: 0.875rem; }
+  .date:empty { display: none; }
+  .message { margin-top: 0.2rem; white-space: pre-line; }
+</style>
+
+<script>
+  import '../../scripts/guestbook';
+</script>

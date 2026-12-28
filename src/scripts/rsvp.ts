@@ -1,5 +1,6 @@
 // Sends the RSVP form to the Google Sheet script (backend/Code.gs).
 import { guestName, isGroup } from './guest-name';
+import { send } from './send';
 
 const dialog = document.querySelector<HTMLDialogElement>('#rsvp');
 const form = document.querySelector<HTMLFormElement>('#rsvp form');
@@ -38,14 +39,7 @@ if (dialog && form && done) {
     button.textContent = button.dataset.sending!;
     error.textContent = '';
     try {
-      if (!form.dataset.endpoint) throw new Error('rsvp.endpoint is not set in wedding.ts');
-      // A plain string body avoids a CORS preflight, which Apps Script cannot answer.
-      const response = await fetch(form.dataset.endpoint, {
-        method: 'POST',
-        body: JSON.stringify({ ...fields, people: Number(fields.people), link: guestName, group: isGroup, lang: form.dataset.lang }),
-        signal: AbortSignal.timeout(30000),
-      });
-      if (!(await response.json()).ok) throw new Error('The script refused the reply');
+      await send(form.dataset.endpoint, { ...fields, people: Number(fields.people), link: guestName, group: isGroup, lang: form.dataset.lang });
       form.hidden = true;
       done.hidden = false;
       done.focus();

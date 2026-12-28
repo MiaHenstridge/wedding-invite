@@ -1,6 +1,6 @@
-# RSVP storage
+# RSVP and guestbook storage
 
-GitHub Pages only serves static files, so replies go to a Google Sheet through a small
+GitHub Pages only serves static files, so replies and guestbook messages go to a Google Sheet through a small
 Apps Script web app (`Code.gs`). It is not part of the site build.
 
 ## Set up
@@ -27,6 +27,14 @@ Apps Script web app (`Code.gs`). It is not part of the site build.
 - Two people with the same name in one group look like one person replying twice. Both rows are kept:
   change the status back to "Mới nhất" by hand.
 - K1 is the total number of people attending.
+- Do not rename the tab or move its columns.
+
+## The guestbook
+
+- Messages go to the "Lưu bút" tab, created when the first message arrives.
+- New messages are hidden. Tick "Hiển thị trên thiệp" to show one on the invite, untick to hide it again.
+  Guests see the change the next time they open the page; the site does not need a new build.
+- To keep all messages private, leave every box unticked.
 - Do not rename the tab or move its columns.
 
 ## Changing the script later
