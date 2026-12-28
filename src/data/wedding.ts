@@ -28,9 +28,9 @@ export const wedding: Wedding = {
   // `lunarDate` is typed by hand: check it against a lunar calendar.
   events: [
     {
-      title: { vi: 'Tiệc cưới', en: 'The wedding' },
+      title: { vi: 'Tiệc cưới', en: 'Our wedding ceremony' },
       start: '2027-03-12T11:00:00+07:00',
-      lunarDate: { vi: 'Ngày mùng 5 tháng 2 năm Đinh Mùi', en: '5th day of the 2nd lunar month, Year of the Goat' },
+      lunarDate: { vi: 'Ngày mùng 5 tháng 2 năm Đinh Mùi', en: '' },
       venue: { vi: 'Khách sạn Sheraton Hà Nội, sảnh Sông Hồng', en: 'Sheraton Hanoi Hotel, Sông Hồng Ballroom' },
       address: { vi: 'K5 Nghi Tàm, 11 Xuân Diệu, phường Tây Hồ, Hà Nội', en: 'K5 Nghi Tàm, 11 Xuân Diệu, Tây Hồ Ward, Hanoi' },
       mapQuery: 'Sheraton Hanoi Hotel',
@@ -47,9 +47,9 @@ export const wedding: Wedding = {
   mainEventIndex: 0, // used by the cover, calendar and countdown
 
   schedule: [
-    { time: '11:00', label: { vi: 'Đón khách, chụp ảnh lưu niệm', en: 'Welcome and photos' } },
+    { time: '11:00', label: { vi: 'Đón khách, chụp ảnh lưu niệm', en: 'Reception' } },
     { time: '11:30', label: { vi: 'Làm lễ và trao nhẫn', en: 'Ceremony and exchange of rings' } },
-    { time: '12:00', label: { vi: 'Khai tiệc', en: 'The banquet begins' } },
+    { time: '12:00', label: { vi: 'Khai tiệc', en: 'Banquet commencement' } },
     { time: '14:00', label: { vi: 'Chia tay, hẹn ngày gặp lại', en: 'Farewell, until we meet again' } },
   ],
 
@@ -71,7 +71,7 @@ export const wedding: Wedding = {
 
 // Section titles and other fixed text. \n starts a new line.
 export const labels = {
-  linkPreview: { vi: 'Trân trọng kính mời', en: 'You are invited' }, // in Zalo / Messenger, before the date
+  linkPreview: { vi: 'Trân trọng kính mời', en: 'You are cordially invited' }, // in Zalo / Messenger, before the date
   coverTitle: 'Save our date',
   announcement: {
     vi: 'TRÂN TRỌNG BÁO TIN\nLỄ THÀNH HÔN CỦA CON CHÚNG TÔI',
@@ -90,7 +90,7 @@ export const labels = {
   countdown: { vi: 'Cùng đếm ngược đến ngày chung đôi', en: 'Counting down to our big day' },
   countdownUnits: { vi: ['ngày', 'giờ', 'phút', 'giây'], en: ['days', 'hours', 'minutes', 'seconds'] },
   countdownDone: { vi: 'Ngày vui đã đến!', en: 'The big day is here!' },
-  scheduleTitle: { vi: 'Lịch trình\nngày cưới', en: 'Wedding day\nschedule' },
+  scheduleTitle: { vi: 'Lịch trình\nngày cưới', en: 'Timeline' },
   dressCodeTitle: 'Dress code',
   loveStoryTitle: { vi: 'Chuyện tình yêu', en: 'Our love story' },
   galleryTitle: { vi: 'Album ảnh', en: 'Photo album' },
