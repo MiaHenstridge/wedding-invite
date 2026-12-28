@@ -105,7 +105,7 @@ export const labels = {
   giftsOpen: { vi: 'Nhấn để mở', en: 'Tap to open' },
   rsvpButton: { vi: 'Xác nhận tham dự', en: 'RSVP' }, // opens the form
   rsvpClose: { vi: 'Đóng', en: 'Close' }, // read aloud by screen readers
-  rsvpTitle: { vi: 'Xác nhận\ntham dự', en: 'RSVP' },
+  rsvpTitle: { vi: 'Xác nhận tham dự', en: 'RSVP' },
   rsvpName: { vi: 'Họ và tên', en: 'Your name' },
   rsvpAttending: { vi: 'Quý khách sẽ đến tham dự chứ?', en: 'Will you attend?' },
   rsvpYes: { vi: 'Sẽ tham dự', en: 'Yes, I will' },
