@@ -1,4 +1,99 @@
 ---
-// TODO: full-screen envelope with the guest's name and a "Mở thiệp" button.
-// Opening it should also start the music: browsers block audio until a tap.
+// The opening screen. "Mở thiệp" lifts the card away and shows the invite; that tap also starts the music.
+// To go without it, delete <Envelope /> in pages/index.astro.
+import CornerFlower from '../CornerFlower.astro';
+import flower from '../../assets/decor/flowers/flower-design-1.svg';
+import { getContent, dateParts } from '../../i18n';
+const { wedding, t, lang, mainEvent } = getContent(Astro.currentLocale);
+
+// Small drifting blossoms: [distance from the left in %, size in px, seconds per fall, head start in seconds].
+const blossoms = [[6, 18, 17, 3], [19, 12, 21, 14], [33, 22, 19, 8], [47, 14, 23, 19], [61, 20, 18, 12], [74, 12, 22, 5], [85, 24, 20, 16], [95, 14, 16, 9]];
 ---
+<div id="envelope" role="dialog" aria-modal="true" aria-labelledby="envelope-names">
+  <div class="sky" aria-hidden="true">
+    {blossoms.map(([left, size, time, start]) => (
+      <svg viewBox="-12 -12 24 24" width={size} style={`left: ${left}%; animation-duration: ${time}s; animation-delay: -${start}s`} fill="currentColor">
+        {[0, 72, 144, 216, 288].map((turn) => <ellipse cy="-6.5" rx="3" ry="5" transform={`rotate(${turn})`} />)}
+      </svg>
+    ))}
+  </div>
+  <div class="card">
+    <CornerFlower design={flower} side="left" />
+    <div class="bottom"><CornerFlower design={flower} side="right" /></div>
+    <span class="seal"><svg viewBox="0 0 24 24" width="28" fill="currentColor" aria-hidden="true"><path d="M12 21C5 15.5 2 12 2 8a5.3 5.3 0 0 1 10-2.5A5.3 5.3 0 0 1 22 8c0 4-3 7.5-10 13Z" /></svg></span>
+    <p class="couple-name" id="envelope-names">{wedding.groom.shortName}<br />&amp;<br />{wedding.bride.shortName}</p>
+    <p class="date">{dateParts(mainEvent.start, lang).short}</p>
+    <p class="to">{t.envelopeTo}<br /><strong data-guest-name>{t.guest}</strong></p>
+    <button type="button">{t.envelopeOpen}</button>
+  </div>
+</div>
+
+<!-- Inline, so a guest on a poor connection is never stuck on this screen. Without JavaScript it does not show at all. -->
+<script is:inline>
+  (() => {
+    const page = document.documentElement;
+    const envelope = document.getElementById('envelope');
+    const background = (inert) => document.querySelectorAll('main, #music-toggle').forEach((e) => { e.inert = inert; });
+    page.classList.add('sealed');
+    history.scrollRestoration = 'manual'; // after a reload, open at the cover again
+    document.addEventListener('DOMContentLoaded', () => background(page.classList.contains('sealed')));
+
+    envelope.querySelector('button').addEventListener('click', () => {
+      const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      envelope.classList.add('opening');
+      setTimeout(() => {
+        page.classList.remove('sealed');
+        background(false);
+        document.dispatchEvent(new Event('invite-opened')); // the scroll animations start now
+      }, still ? 0 : 900);
+      setTimeout(() => envelope.remove(), still ? 0 : 1500); // same total as the animations below
+    }, { once: true });
+  })();
+</script>
+
+<style>
+  #envelope { display: none; }
+  :global(.sealed) #envelope, #envelope.opening {
+    position: fixed; inset: 0; z-index: 20; display: grid; padding: 1.25rem; overflow: hidden auto;
+    background: linear-gradient(to bottom right, var(--color-bg), var(--color-accent) 65%);
+  }
+  :global(html.sealed) { overflow: hidden; } /* the invite behind does not scroll */
+
+  .card {
+    --flower-size: min(12.5rem, 48vw); /* the two branches on the card */
+    position: relative; isolation: isolate; overflow: hidden;
+    width: min(100%, 24rem); margin: auto; padding: 2rem 1.5rem 3rem;
+    border-radius: 0.75rem; background: var(--color-surface); color: var(--color-accent);
+    box-shadow: 0 1.5rem 3rem rgb(47 33 64 / 0.45); text-align: center;
+  }
+  .bottom { position: absolute; z-index: -1; inset: auto 0 0; height: calc(var(--flower-size) * 0.88); }
+  p { margin: 0; }
+  .seal {
+    position: relative; display: grid; place-items: center; width: 4rem; height: 4rem; margin: 0 auto 1.5rem;
+    border-radius: 50%; background: var(--color-accent); color: var(--color-surface);
+  }
+  .seal::after { content: ''; position: absolute; inset: 0; border: 3px solid var(--color-accent); border-radius: 50%; opacity: 0; }
+  .couple-name { font-size: 2.25rem; line-height: 1.25; }
+  .date { margin-block: 0.75rem 1.5rem; font-size: 1.25rem; }
+  .to { margin-bottom: 1.5rem; overflow-wrap: anywhere; text-wrap: balance; }
+  button {
+    min-height: 3rem; padding: 0.6rem 2rem; border: 0; border-radius: 2rem;
+    background: var(--color-accent); color: var(--color-surface); font: inherit; font-weight: 700; cursor: pointer;
+  }
+  button:focus-visible { outline: 3px solid var(--color-flower); outline-offset: 2px; }
+
+  .sky { position: fixed; inset: 0; overflow: hidden; pointer-events: none; color: var(--color-surface); opacity: 0.45; }
+  .sky svg { position: absolute; top: -2rem; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .sky svg { animation: fall linear infinite; }
+    .opening { pointer-events: none; animation: fade 0.6s 0.9s ease-in forwards; }
+    .opening .card { animation: lift 0.9s 0.3s ease-in forwards; }
+    .opening .seal::after { animation: ring 0.6s ease-out; }
+  }
+  @media (prefers-reduced-motion: reduce) { .sky { display: none; } }
+  @keyframes fall { to { transform: translate(3rem, 108vh) rotate(300deg); } }
+  @keyframes fade { to { opacity: 0; } }
+  @keyframes lift { to { transform: translateY(-110vh) rotate(-3deg); } }
+  @keyframes ring { from { opacity: 0.7; } to { opacity: 0; transform: scale(2); } }
+</style>

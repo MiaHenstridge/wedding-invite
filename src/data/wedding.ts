@@ -82,6 +82,8 @@ export const wedding: Wedding = {
 // Section titles and other fixed text. \n starts a new line.
 export const labels = {
   linkPreview: { vi: 'Trân trọng kính mời', en: 'You are cordially invited' }, // in Zalo / Messenger, before the date
+  envelopeTo: { vi: 'Kính mời', en: 'To' }, // opening screen, above the guest's name
+  envelopeOpen: { vi: 'Mở thiệp', en: 'Open invitation' },
   coverTitle: 'Save our date',
   announcement: {
     vi: 'TRÂN TRỌNG BÁO TIN\nLỄ THÀNH HÔN CỦA CON CHÚNG TÔI',

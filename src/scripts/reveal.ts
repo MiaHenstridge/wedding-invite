@@ -16,9 +16,15 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     });
   }, { rootMargin: '0px 0px -40px' });
 
+  const elements: Element[] = [];
   document.querySelectorAll(selector).forEach((element) => {
     if (element.matches(skip) || element.querySelector(sideways)) return; // a group with sideways pieces does not move itself
     element.classList.add('reveal');
-    observer.observe(element);
+    elements.push(element);
   });
+
+  // Nothing appears behind the closed envelope.
+  const start = () => elements.forEach((element) => observer.observe(element));
+  if (document.documentElement.classList.contains('sealed')) document.addEventListener('invite-opened', start, { once: true });
+  else start();
 }
