@@ -8,7 +8,7 @@ const { wedding } = getContent(Astro.currentLocale);
       {wedding.families.map((f) => (
         <div>
           <h3 class="caps">{f.side}</h3>
-          <p>{f.father}<br />{f.mother}</p>
+          <p class="parents">{f.father}<br />{f.mother}</p>
           <p><small>{f.address}</small></p>
         </div>
       ))}
@@ -17,8 +17,9 @@ const { wedding } = getContent(Astro.currentLocale);
 )}
 
 <style>
-  #families { color: var(--color-accent); padding-bottom: 0; }
-  .columns { gap: 1rem; }
-  h3 { font-size: 1rem; margin: 0 0 0.25rem; }
+  #families { color: var(--color-accent); padding-inline: 0.75rem; padding-bottom: 0; }
+  .columns { grid-template-columns: auto auto; justify-content: space-evenly; gap: 0.75rem; font-size: clamp(0.75rem, 4.3vw, 1rem); } /* shrinks a little on small phones, so names fit */
+  h3 { font-size: 1em; white-space: nowrap; margin: 0 0 0.25rem; }
   p { margin: 0 0 0.25rem; text-wrap: balance; }
+  .parents { white-space: nowrap; } /* one line per name */
 </style>
