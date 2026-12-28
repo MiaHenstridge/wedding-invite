@@ -1,4 +1,6 @@
 ---
+import CornerFlower from '../CornerFlower.astro';
+import flower from '../../assets/decor/flowers/flower-design-1.svg';
 import { getContent, dateParts } from '../../i18n';
 const { t, lang, mainEvent } = getContent(Astro.currentLocale);
 
@@ -10,6 +12,7 @@ const cells = [...Array(blanks).fill(null), ...Array.from({ length: daysInMonth 
 // TODO: "Thêm vào lịch" (.ics download)
 ---
 <section id="calendar">
+  <CornerFlower design={flower} side="right" />
   <div class="rule"></div>
   <h2><span class="year">{year}</span><span class="month">{dateParts(mainEvent.start, lang).monthName}</span></h2>
   <div class="grid">
@@ -28,7 +31,7 @@ const cells = [...Array(blanks).fill(null), ...Array.from({ length: daysInMonth 
 </section>
 
 <style>
-  #calendar { color: var(--color-accent); padding-top: 0; }
+  #calendar { --flower-top: -1.5rem; position: relative; isolation: isolate; color: var(--color-accent); padding-top: 0; }
   h2 { font-weight: 400; margin: 0 0 var(--space); }
   .year { display: block; font-size: 3.5rem; line-height: 1; }
   .month { display: block; margin-top: 0.25rem; font-size: 2.75rem; font-style: italic; line-height: 1; }
