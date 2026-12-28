@@ -7,6 +7,7 @@ body {
   background: var(--color-bg);
   color: var(--color-text);
   font-family: var(--font-body);
+  font-size: 1.125rem;
   line-height: 1.6;
 }
 main { max-width: var(--page-width); margin-inline: auto; background: var(--color-surface); }
