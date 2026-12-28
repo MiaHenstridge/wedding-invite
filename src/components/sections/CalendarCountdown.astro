@@ -7,10 +7,10 @@ const daysInMonth = new Date(Date.UTC(year, month, 0)).getUTCDate();
 const blanks = (new Date(Date.UTC(year, month - 1, 1)).getUTCDay() + 6) % 7; // week starts Monday
 const cells = [...Array(blanks).fill(null), ...Array.from({ length: daysInMonth }, (_, i) => i + 1)];
 // TODO: "Thêm vào lịch" (.ics download)
-const monthName = new Intl.DateTimeFormat('en-US', { month: 'long', timeZone: 'UTC' }).format(new Date(Date.UTC(year, month - 1, 1)));
 ---
 <section id="calendar">
-  <h2><span class="year">{year}</span><span class="month">{monthName}</span></h2>
+  <div class="rule"></div>
+  <h2><span class="year">{year}</span><span class="month">Tháng {month}</span></h2>
   <div class="grid">
     {['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'].map((d) => <span>{d}</span>)}
     {cells.map((d) => d === day ? (
@@ -27,7 +27,7 @@ const monthName = new Intl.DateTimeFormat('en-US', { month: 'long', timeZone: 'U
 </section>
 
 <style>
-  #calendar { color: var(--color-accent); }
+  #calendar { color: var(--color-accent); padding-top: 0; }
   h2 { font-weight: 400; margin: 0 0 var(--space); }
   .year { display: block; font-size: 3.5rem; line-height: 1; }
   .month { display: block; margin-top: 0.25rem; font-size: 2.75rem; font-style: italic; line-height: 1; }

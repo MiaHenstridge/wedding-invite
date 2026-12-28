@@ -29,6 +29,6 @@ h1, h2, h3 { font-family: var(--font-heading); color: var(--color-accent); line-
 .caps { text-transform: uppercase; }
 .dark { background: var(--color-accent); color: var(--color-surface); }
 .dark :is(h1, h2, h3) { color: inherit; }
-img, iframe { display: block; max-width: 100%; }
+img { display: block; max-width: 100%; }
 a { color: var(--color-link); }
 .columns { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space); }

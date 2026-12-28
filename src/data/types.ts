@@ -5,8 +5,6 @@ export interface WeddingEvent {
   venue: string; address: string; mapQuery: string;
 }
 
-export type ScheduleIcon = 'camera' | 'rings' | 'dining' | 'heart';
-
 export interface Wedding {
   groom: Person;
   bride: Person;
@@ -15,7 +13,7 @@ export interface Wedding {
 
   // Optional: leave out (or comment out) any of these and its section disappears.
   families?: Family[];
-  schedule?: { time: string; label: string; icon?: ScheduleIcon }[];
+  schedule?: { time: string; label: string }[];
   loveStory?: { date: string; title: string; text: string }[];
   dressCode?: string[];
   gifts?: { side: string; bank: string; accountName: string; accountNumber: string }[];
