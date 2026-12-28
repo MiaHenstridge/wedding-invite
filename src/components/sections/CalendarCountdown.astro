@@ -18,7 +18,7 @@ const calendarLink = `https://calendar.google.com/calendar/render?${new URLSearc
   text: `${mainEvent.title}: ${wedding.groom.shortName} & ${wedding.bride.shortName}`,
   dates: `${utc(mainEvent.start)}/${utc(mainEvent.end)}`,
   ctz: 'Asia/Ho_Chi_Minh',
-  location: `${mainEvent.venue}, ${mainEvent.address}`,
+  location: `${mainEvent.venue.replace('\n', ', ')}, ${mainEvent.address}`,
 })}`;
 ---
 <section id="calendar">

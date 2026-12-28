@@ -32,7 +32,7 @@ export const wedding: Wedding = {
       start: '2027-03-12T11:00:00+07:00',
       end: '2027-03-12T14:00:00+07:00', // used by the Google Calendar link
       lunarDate: { vi: 'Ngày mùng 5 tháng 2 năm Đinh Mùi', en: '' },
-      venue: { vi: 'Khách sạn Sheraton Hà Nội, sảnh Sông Hồng', en: 'Sheraton Hanoi Hotel, Sông Hồng Ballroom' },
+      venue: { vi: 'Khách sạn Sheraton Hà Nội\nsảnh Sông Hồng', en: 'Sheraton Hanoi Hotel\nSông Hồng Ballroom' }, // \n starts a new line
       address: { vi: 'K5 Nghi Tàm, 11 Xuân Diệu, phường Tây Hồ, Hà Nội', en: 'K5 Nghi Tàm, 11 Xuân Diệu, Tây Hồ Ward, Hanoi' },
       mapQuery: 'Sheraton Hanoi Hotel',
     },
